@@ -1,0 +1,73 @@
+#+TITLE: API Reference — STARLOGICTESTING
+System: =star-logic-testing=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** fake-logic-backend
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICTESTING
+:END:
+Undocumented in source.
+- Slots: =descriptor=, =scripts=, =operation-sequence=
+*** fake-logic-session
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICTESTING
+:END:
+Undocumented in source.
+- Slots: =id=, =backend=, =closed-p=, =deltas=, =operations=
+
+* Functions
+*** fake-logic-backend-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICTESTING
+:END:
+#+begin_src lisp
+(fake-logic-backend-p (VALUE))
+#+end_src
+Undocumented in source.
+*** fake-logic-session-deltas
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICTESTING
+:END:
+#+begin_src lisp
+(fake-logic-session-deltas (SESSION))
+#+end_src
+Undocumented in source.
+*** fake-logic-session-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICTESTING
+:END:
+#+begin_src lisp
+(fake-logic-session-p (VALUE))
+#+end_src
+Undocumented in source.
+*** make-fake-logic-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICTESTING
+:END:
+#+begin_src lisp
+(make-fake-logic-backend (&KEY (ID "fake") (VERSION "1") (BUILD-ID "fake-build")
+ (SEMANTIC-PROFILES '("star.logic.query/1"))
+ (CAPABILITIES '("named-query" "bounded-results"))
+ (ISOLATION-CLASSES '("in-memory-test"))
+ (HARD-LIMITS '("answers" "output-bytes")) (COOPERATIVE-LIMITS '("wall-time"))
+ SCRIPTS))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** fake-logic-session-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICTESTING
+:END:
+#+begin_src lisp
+(fake-logic-session-id (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.

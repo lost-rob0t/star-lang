@@ -1,0 +1,1053 @@
+#+TITLE: API Reference — STARACTORPROTOCOL
+System: =star-actor-protocol=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +lifecycle-wire-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** +ack-message-type+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+star.protocol/ack@1
+*** +actor2actor-semantic-profile+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+star.actor2actor/1
+*** +cancel-message-type+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+star.protocol/cancel@1
+*** +error-message-type+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+star.protocol/error@1
+*** +portable-json-empty-object+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** +portable-json-false+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** +portable-json-null+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** actor2actor-stream-frame
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =task-id=, =correlation-id=, =sequence=, =envelope=, =terminal-p=
+*** actor2actor-task
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =task-id=, =actor=, =correlation-id=, =status=, =terminal-p=, =last-message-id=, =sequence=, =result=, =observation=
+*** portable-json-number
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =lexeme=
+*** star-actor-reference
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =domain-id=, =logical-path=, =node-id=, =generation=, =protocol-revision=, =capability-set-hash=
+*** star-resource-uri
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =authority=, =resource-kind=, =resource-path=, =path-segments=
+*** star-service-uri
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =domain=, =address=, =actor-name=
+
+* Conditions
+*** invalid-actor-reference-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** invalid-actor2actor-task-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** invalid-star-resource-uri-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** invalid-star-service-uri-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** invalid-wire-envelope-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** legacy-star-resource-uri-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+*** star-actor-protocol-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =message=
+*** star-resource-kind-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARACTORPROTOCOL
+:END:
+Undocumented in source.
+
+* Functions
+*** actor-service-admission-decision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor-service-admission-decision (DESCRIPTION OPERATION &KEY AUTHORIZED-P LEASE-VALID-P (IN-FLIGHT 0)
+ MESSAGE-BYTES (DELIVERY-CLASS :VOLATILE)))
+#+end_src
+Return a side-effect-free decision. Counters/checks must be serialized by owner.
+*** actor-service-enrollment-decision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor-service-enrollment-decision (DESCRIPTION CURRENT-REFERENCE &KEY AUTHORIZED-P LEASE-VALID-P))
+#+end_src
+Pure precondition check for the EXISTING runtime directory owner.
+The owner supplies verified authorization and lease observations and performs
+its own atomic compare-and-register. This function does not mint authority.
+*** actor2actor-advance-task
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-advance-task (TASK ENVELOPE &KEY STATUS))
+#+end_src
+Return a new task generation after ENVELOPE without mutating TASK.
+
+Terminal tasks are first-terminal-wins: any later envelope is rejected.
+*** actor2actor-completion-decision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-completion-decision (REQUEST OUTCOME EXPECTED-REFERENCE OBSERVED-REFERENCE &KEY TERMINAL-P
+ DEADLINE-EXPIRED-P CANCEL-WON-P EXPECTED-ATTEMPT OBSERVED-ATTEMPT))
+#+end_src
+Guard before the runtime's serialized first-terminal-wins transition.
+Deadline/cancel flags describe authoritative arbitration, not wire assertions.
+Generation is actor incarnation, not a Target lease or partition owner fence.
+*** actor2actor-status-for-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-status-for-envelope (ENVELOPE))
+#+end_src
+Project one lifecycle envelope onto the canonical Actor2Actor task state.
+*** actor2actor-stream-frame-correlation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-correlation-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-stream-frame-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-envelope (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-stream-frame-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** actor2actor-stream-frame-sequence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-sequence (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-stream-frame-task-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-task-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-stream-frame-terminal-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-stream-frame-terminal-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-actor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-correlation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-correlation-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-last-message-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-last-message-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-observation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-observation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-result (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-sequence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-sequence (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-task-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-task-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-task-terminal-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-task-terminal-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor2actor-terminal-status-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(actor2actor-terminal-status-p (STATUS))
+#+end_src
+Undocumented in source.
+*** cancel-target-correlation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(cancel-target-correlation-id (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** cancel-target-message-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(cancel-target-message-id (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** canonical-star-resource-uri-for-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(canonical-star-resource-uri-for-actor (ACTOR-NAME VALUE))
+#+end_src
+Canonicalize VALUE and require that its last resource path segment is
+ACTOR-NAME, mirroring the legacy actor-name binding contract.
+*** canonical-star-service-uri-for-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(canonical-star-service-uri-for-actor (ACTOR-NAME VALUE))
+#+end_src
+Undocumented in source.
+*** delivery-outcome
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(delivery-outcome (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** ensure-star-resource-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(ensure-star-resource-uri (VALUE))
+#+end_src
+Undocumented in source.
+*** ensure-star-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(ensure-star-service-uri (VALUE))
+#+end_src
+Undocumented in source.
+*** hierarchical-star-uri-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(hierarchical-star-uri-p (VALUE))
+#+end_src
+True when VALUE is a star:// URI string using the hierarchical form.
+The legacy tuple form (no slash-delimited path) is not hierarchical.
+*** idempotency-scope-key
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(idempotency-scope-key (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** lifecycle-causation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(lifecycle-causation-id (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** lifecycle-correlation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(lifecycle-correlation-id (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** lifecycle-message-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(lifecycle-message-id (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** make-ack-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-ack-envelope (SOURCE &KEY MESSAGE-ID ACTOR SENDER STATUS REASON RETRY-AFTER-MS SENT-AT))
+#+end_src
+Undocumented in source.
+*** make-actor2actor-stream-frame
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-actor2actor-stream-frame (&KEY TASK-ID CORRELATION-ID SEQUENCE ENVELOPE TERMINAL-P))
+#+end_src
+Undocumented in source.
+*** make-actor2actor-task
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-actor2actor-task (&KEY TASK-ID ACTOR CORRELATION-ID STATUS LAST-MESSAGE-ID (SEQUENCE 0) RESULT
+ OBSERVATION))
+#+end_src
+Undocumented in source.
+*** make-cancel-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-cancel-envelope (SOURCE &KEY MESSAGE-ID ACTOR SENDER REASON SENT-AT))
+#+end_src
+Undocumented in source.
+*** make-command-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-command-envelope (&KEY MESSAGE-ID MESSAGE-TYPE ACTOR SENDER PAYLOAD IDEMPOTENCY-KEY
+ CORRELATION-ID CAUSATION-ID DATASET REPLY-TO SENT-AT DEADLINE (ATTEMPT 1)))
+#+end_src
+Undocumented in source.
+*** make-error-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-error-envelope (SOURCE &KEY MESSAGE-ID ACTOR SENDER CODE MESSAGE RETRYABLE DETAILS SENT-AT))
+#+end_src
+Undocumented in source.
+*** make-event-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-event-envelope (&KEY MESSAGE-ID MESSAGE-TYPE ACTOR SENDER PAYLOAD CORRELATION-ID CAUSATION-ID
+ DATASET SENT-AT (ATTEMPT 1)))
+#+end_src
+Undocumented in source.
+*** make-portable-json-number
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-portable-json-number (LEXEME))
+#+end_src
+Own a bounded exact JSON number token. Never coerce through binary float.
+*** make-reply-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-reply-envelope (SOURCE &KEY MESSAGE-ID MESSAGE-TYPE ACTOR SENDER PAYLOAD DATASET SENT-AT
+ DEADLINE))
+#+end_src
+Undocumented in source.
+*** make-star-actor-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-star-actor-reference (&KEY DOMAIN-ID LOGICAL-PATH NODE-ID (GENERATION 0) (PROTOCOL-REVISION 1)
+ CAPABILITY-SET-HASH))
+#+end_src
+Undocumented in source.
+*** make-star-resource-actor-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-star-resource-actor-reference (&KEY AUTHORITY RESOURCE-PATH (GENERATION 0) (PROTOCOL-REVISION 1)
+ CAPABILITY-SET-HASH))
+#+end_src
+Build an actor reference bound to a canonical hierarchical resource URI.
+The legacy node-id stays empty so tuple serialization is never emitted for
+canonical references (issue #72).
+*** make-star-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-star-service-uri (DOMAIN ADDRESS ACTOR-NAME))
+#+end_src
+Undocumented in source.
+*** make-wire-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(make-wire-envelope (&KEY MESSAGE-TYPE MESSAGE-ID ACTOR DATASET REPLY-TO PAYLOAD))
+#+end_src
+Undocumented in source.
+*** parse-star-resource-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(parse-star-resource-uri (VALUE))
+#+end_src
+Parse and canonicalize one hierarchical STAR resource URI string.
+*** parse-star-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(parse-star-service-uri (VALUE))
+#+end_src
+Undocumented in source.
+*** portable-actor-accepts-message-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-actor-accepts-message-p (ACTOR-CONTRACT MESSAGE-TYPE))
+#+end_src
+Undocumented in source.
+*** portable-field-key-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-field-key-string (KEY))
+#+end_src
+Undocumented in source.
+*** portable-json-number-lexeme
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-json-number-lexeme (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** portable-json-number-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-json-number-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** portable-json-number-token-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-json-number-token-p (VALUE))
+#+end_src
+Undocumented in source.
+*** portable-keyword-plist-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-keyword-plist-p (VALUE))
+#+end_src
+Undocumented in source.
+*** portable-manifest-actor-contract
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-manifest-actor-contract (MANIFEST ACTOR-TARGET))
+#+end_src
+Undocumented in source.
+*** portable-manifest-document-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-manifest-document-fields (MANIFEST CONTRACT))
+#+end_src
+Undocumented in source.
+*** portable-manifest-message-contract
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-manifest-message-contract (MANIFEST MESSAGE-TYPE))
+#+end_src
+Undocumented in source.
+*** portable-manifest-type-contract
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-manifest-type-contract (MANIFEST QUALIFIED-NAME))
+#+end_src
+Undocumented in source.
+*** portable-payload-entry
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-payload-entry (PAYLOAD FIELD-NAME))
+#+end_src
+Undocumented in source.
+*** portable-string-alist-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-string-alist-p (VALUE))
+#+end_src
+Undocumented in source.
+*** portable-wire-identifier-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(portable-wire-identifier-string (VALUE))
+#+end_src
+Undocumented in source.
+*** snapshot-portable-wire-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(snapshot-portable-wire-value (VALUE &KEY (MAX-DEPTH +PORTABLE-SNAPSHOT-DEFAULT-MAX-DEPTH+)
+ (MAX-NODES +PORTABLE-SNAPSHOT-DEFAULT-MAX-NODES+)
+ (MAX-STRING-LENGTH +PORTABLE-SNAPSHOT-DEFAULT-MAX-STRING-LENGTH+)
+ (MAX-TOTAL-STRING-LENGTH +PORTABLE-SNAPSHOT-DEFAULT-MAX-TOTAL-STRING-LENGTH+)
+ (MAX-VECTOR-LENGTH +PORTABLE-SNAPSHOT-DEFAULT-MAX-VECTOR-LENGTH+)))
+#+end_src
+Return an owned, bounded snapshot of a portable StarLang wire value.
+
+Strings, cons structure, and vectors are copied by value. Immutable wire atoms
+are retained. Proper-list spines are traversed iteratively so host call-stack
+depth follows nested value structure instead of list cardinality. Cycles and
+unsupported host objects are rejected instead of being retained by identity.
+Shared-but-acyclic input is accepted and copied by value, so callers cannot
+mutate a later snapshot through an earlier alias.
+*** star-actor-reference-canonical-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-canonical-p (REFERENCE))
+#+end_src
+True when REFERENCE is bound to a canonical hierarchical resource URI
+(empty legacy node-id).
+*** star-actor-reference-capability-set-hash
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-capability-set-hash (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-domain-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-domain-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-generation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-logical-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-logical-path (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-node-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-node-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-protocol-revision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-protocol-revision (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-same-logical-actor-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-same-logical-actor-p (LEFT RIGHT))
+#+end_src
+Undocumented in source.
+*** star-actor-reference-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-actor-reference-service-uri (REFERENCE))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-authority
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-authority (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-path-segments
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-path-segments (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-resource-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-resource-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-resource-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-resource-path (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-resource-uri-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-resource-uri-string (URI))
+#+end_src
+Serialize one resource URI in canonical hierarchical form.
+*** star-service-uri-actor-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-actor-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-service-uri-address
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-address (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-service-uri-domain
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-domain (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-service-uri-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** star-service-uri-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-string (URI))
+#+end_src
+Undocumented in source.
+*** star-service-uri-target-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(star-service-uri-target-p (VALUE))
+#+end_src
+Undocumented in source.
+*** terminal-lifecycle-envelope-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(terminal-lifecycle-envelope-p (ENVELOPE))
+#+end_src
+Undocumented in source.
+*** validate-actor-service-description
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-actor-service-description (DESCRIPTION))
+#+end_src
+Validate a bounded, transport-neutral projection. Does not enroll a service.
+*** validate-actor2actor-stream-frame
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-actor2actor-stream-frame (FRAME))
+#+end_src
+Undocumented in source.
+*** validate-actor2actor-task
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-actor2actor-task (TASK))
+#+end_src
+Undocumented in source.
+*** validate-correlated-lifecycle-outcome
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-correlated-lifecycle-outcome (REQUEST OUTCOME))
+#+end_src
+Validate response identity against the original request, before settlement.
+*** validate-domain-service-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-domain-service-definition (DEFINITION))
+#+end_src
+Validate local domain composition; ownership stays with the runtime directory.
+*** validate-lifecycle-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-lifecycle-envelope (ENVELOPE &KEY (VALIDATE-PAYLOAD T) PAYLOAD-VALIDATOR))
+#+end_src
+Undocumented in source.
+*** validate-lifecycle-envelope-against-manifest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-lifecycle-envelope-against-manifest (MANIFEST ENVELOPE &KEY (VALIDATE-PAYLOAD T)))
+#+end_src
+Undocumented in source.
+*** validate-portable-message-payload
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-portable-message-payload (MANIFEST MESSAGE-TYPE PAYLOAD))
+#+end_src
+Undocumented in source.
+*** validate-portable-wire-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-portable-wire-fields (MANIFEST FIELDS VALUE CONTEXT))
+#+end_src
+Undocumented in source.
+*** validate-portable-wire-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-portable-wire-value (MANIFEST TYPE VALUE &OPTIONAL (CONTEXT "wire value")))
+#+end_src
+Undocumented in source.
+*** validate-wire-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARACTORPROTOCOL
+:END:
+#+begin_src lisp
+(validate-wire-envelope (MANIFEST ENVELOPE))
+#+end_src
+Undocumented in source.

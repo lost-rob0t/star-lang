@@ -1,0 +1,257 @@
+#+TITLE: API Reference — STARHTTPPORT
+System: =star-http-port=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** http-client
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+- Slots: =name=, =request-fn=
+*** http-request
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+- Slots: =url=, =method=, =headers=, =body=, =connect-timeout=, =read-timeout=, =max-redirects=
+*** http-response
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+- Slots: =body=, =status=, =headers=, =final-url=
+
+* Conditions
+*** http-backend-unavailable-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+*** http-port-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+- Slots: =message=
+*** http-request-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+*** http-transport-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARHTTPPORT
+:END:
+Undocumented in source.
+- Slots: =kind=
+
+* Functions
+*** http-client-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-client-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-client-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-client-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** http-get
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-get (CLIENT URL &REST OPTIONS))
+#+end_src
+Undocumented in source.
+*** http-request-body
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-body (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-connect-timeout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-connect-timeout (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-headers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-headers (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-max-redirects
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-max-redirects (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-method
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-method (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** http-request-read-timeout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-read-timeout (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-request-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-request-url (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-response-body
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-body (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-response-final-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-final-url (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-response-headers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-headers (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-response-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** http-response-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** http-response-success-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-response-success-p (RESPONSE))
+#+end_src
+Undocumented in source.
+*** make-http-client
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(make-http-client (NAME REQUEST-FN))
+#+end_src
+Undocumented in source.
+*** make-http-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(make-http-request (URL &KEY (METHOD :GET) HEADERS BODY (CONNECT-TIMEOUT 10) (READ-TIMEOUT 10)
+ (MAX-REDIRECTS 5)))
+#+end_src
+Undocumented in source.
+*** make-http-response
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(make-http-response (&KEY BODY (STATUS 0) HEADERS (FINAL-URL "")))
+#+end_src
+Undocumented in source.
+*** perform-http-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(perform-http-request (CLIENT REQUEST))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** http-transport-error-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPPORT
+:END:
+#+begin_src lisp
+(http-transport-error-kind (CONDITION))
+#+end_src
+Undocumented in source.

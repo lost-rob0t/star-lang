@@ -1,0 +1,1333 @@
+#+TITLE: API Reference — STAR-LANG.COMPILER.CORE
+System: =starlang-compiler=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** *star-current-phase*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** *star-current-syntax*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** +normalized-ir-schema+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+org.star-lang/normalized-ir@2
+*** +normalized-ir-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** star-expansion-limits
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =depth=, =invocations=, =generated-nodes=, =pattern-steps=, =repetition-output=, =origin-depth=, =macro-definitions=
+*** star-macro-environment
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =definitions=
+*** star-origin-frame
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =kind=, =source-id=, =library-name=, =library-version=, =library-digest=, =import-site-span=, =macro-name=, =rule-id=, =definition-span=, =invocation-span=, =expansion-ordinal=, =output-context=, =parent=
+*** star-parser-limits
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =source-bytes=, =nesting-depth=, =node-count=, =token-bytes=, =string-bytes=, =collection-length=, =numeric-literal-bytes=, =numeric-magnitude=
+*** star-source-span
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =source-id=, =pathname=, =start-byte=, =end-byte=, =start-line=, =start-column=, =end-line=, =end-column=
+*** star-syntax
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =kind=, =datum=, =children=, =span=, =scopes=, =origin=, =introduced-by=, =expansion-trace=, =macro-dependencies=
+
+* Conditions
+*** invalid-actor-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-declaration-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-envelope-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-field-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-library-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-macro-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-star-service-uri-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** invalid-type-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** macro-context-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** macro-expansion-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** macro-limit-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** star-lang-core-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+- Slots: =message=, =code=, =span=, =origin=, =syntax-kind=, =related-spans=, =phase=, =details=, =pathname=, =line=, =column=
+*** star-lang-source-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** test-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** unsupported-macro-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+
+* Functions
+*** collect-star-macro-environment
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(collect-star-macro-environment (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS
+ ((:LIBRARY-NAME STAR-LANG.COMPILER.CORE::LOCKED-LIBRARY-NAME) NIL
+  STAR-LANG.COMPILER.CORE::LIBRARY-NAME-P)
+ ((:LIBRARY-VERSION STAR-LANG.COMPILER.CORE::LOCKED-LIBRARY-VERSION) NIL
+  STAR-LANG.COMPILER.CORE::LIBRARY-VERSION-P)
+ ((:LIBRARY-DIGEST STAR-LANG.COMPILER.CORE::LOCKED-LIBRARY-DIGEST) NIL
+  STAR-LANG.COMPILER.CORE::LIBRARY-DIGEST-P)))
+#+end_src
+Undocumented in source.
+*** compile-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(compile-actor (STAR-LANG.COMPILER.CORE::FORM &OPTIONAL STAR-LANG.COMPILER.CORE::LIBRARY))
+#+end_src
+Undocumented in source.
+*** compile-actor-source
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(compile-actor-source (STAR-LANG.COMPILER.CORE::SOURCE &KEY STAR-LANG.COMPILER.CORE::LIMITS
+ STAR-LANG.COMPILER.CORE::SOURCE-ID PATHNAME STAR-LANG.COMPILER.CORE::ORIGIN))
+#+end_src
+Compile one .star actor unit (UTF-8 octets or string) to actor IR.
+*** compile-spec-library
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(compile-spec-library (STAR-LANG.COMPILER.CORE::FORM))
+#+end_src
+Trusted compatibility entry point. Raw Common Lisp forms are converted to
+syntax objects explicitly; parsed .star source never arrives here as host data.
+*** compile-star-core
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(compile-star-core (STAR-LANG.COMPILER.CORE::SYNTAX &KEY
+ STAR-LANG.COMPILER.CORE::SPECIFICATION-GRAPH))
+#+end_src
+Undocumented in source.
+*** declaration-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(declaration-kind (DECLARATION))
+#+end_src
+Undocumented in source.
+*** declaration-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(declaration-name (DECLARATION))
+#+end_src
+Undocumented in source.
+*** declarations-of-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(declarations-of-kind (STAR-LANG.COMPILER.CORE::LIBRARY STAR-LANG.COMPILER.CORE::KIND))
+#+end_src
+Undocumented in source.
+*** declared-local-types
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(declared-local-types (STAR-LANG.COMPILER.CORE::DECLARATIONS))
+#+end_src
+Undocumented in source.
+*** digest-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(digest-p (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** emit-portable-manifest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(emit-portable-manifest (STAR-LANG.COMPILER.CORE::LIBRARY STAR-LANG.COMPILER.CORE::ACTORS))
+#+end_src
+Undocumented in source.
+*** ensure-plist
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(ensure-plist (STAR-LANG.COMPILER.CORE::VALUE STAR-LANG.COMPILER.CORE::CONTEXT &OPTIONAL
+ STAR-LANG.COMPILER.CORE::CONDITION-TYPE))
+#+end_src
+Undocumented in source.
+*** ensure-unique-declarations
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(ensure-unique-declarations (STAR-LANG.COMPILER.CORE::DECLARATIONS))
+#+end_src
+Undocumented in source.
+*** ensure-unique-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(ensure-unique-fields (STAR-LANG.COMPILER.CORE::FIELDS STAR-LANG.COMPILER.CORE::CONTEXT))
+#+end_src
+Undocumented in source.
+*** ensure-unique-library-names
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(ensure-unique-library-names (STAR-LANG.COMPILER.CORE::DECLARATIONS))
+#+end_src
+Undocumented in source.
+*** ensure-unique-local-types
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(ensure-unique-local-types (STAR-LANG.COMPILER.CORE::DECLARATIONS))
+#+end_src
+Undocumented in source.
+*** expand-star-syntax
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(expand-star-syntax (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::EXPANSION-LIMITS))
+#+end_src
+Expand bounded declarative format-1 macros into declaration-context core.
+
+Macro definitions are compile-time data. Pattern arguments retain their
+use-site syntax objects; identifiers copied from templates receive a fresh,
+deterministic introduction scope and a source-located macro origin frame.
+*** expand-star-syntax-1
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(expand-star-syntax-1 (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::EXPANSION-LIMITS))
+#+end_src
+Perform exactly one declaration-context macro expansion step.
+*** expanded-star-source
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(expanded-star-source (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::EXPANSION-LIMITS))
+#+end_src
+Undocumented in source.
+*** fail
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(fail (STAR-LANG.COMPILER.CORE::CONDITION-TYPE STAR-LANG.COMPILER.CORE::CONTROL &REST
+ STAR-LANG.COMPILER.CORE::ARGUMENTS))
+#+end_src
+Undocumented in source.
+*** field-key-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(field-key-string (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Normalize a host-language string or keyword to a camelCase field key.
+
+This is a compatibility adapter for trusted Common Lisp APIs. Star source is
+validated separately and is never silently rewritten.
+*** generate-all-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-all-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-bindings (STAR-LANG.COMPILER.CORE::MANIFEST STAR-LANG.COMPILER.CORE::LANGUAGE))
+#+end_src
+Undocumented in source.
+*** generate-common-lisp-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-common-lisp-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-emacs-lisp-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-emacs-lisp-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-go-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-go-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-java-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-java-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-json-schema
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-json-schema (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Return deterministic JSON Schema 2020-12 text for MANIFEST.
+*** generate-kotlin-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-kotlin-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-nim-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-nim-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-prolog-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-prolog-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-python-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-python-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-rust-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-rust-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** generate-typescript-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(generate-typescript-bindings (STAR-LANG.COMPILER.CORE::MANIFEST))
+#+end_src
+Undocumented in source.
+*** identifier-key
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(identifier-key (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** identifier-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(identifier-string (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** load-star-form
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(load-star-form (PATHNAME &KEY STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::ORIGIN
+          STAR-LANG.COMPILER.CORE::SOURCE-ID))
+#+end_src
+Undocumented in source.
+*** lower-camel-field-name-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(lower-camel-field-name-p (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Return true when VALUE is an ASCII lower camelCase field name.
+
+Field names start with a lowercase ASCII letter and continue with ASCII
+letters or digits. Hyphens, underscores, leading capitals, and other
+punctuation are intentionally rejected at the language boundary.
+*** make-star-expansion-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(make-star-expansion-limits (&KEY (STAR-LANG.COMPILER.CORE::DEPTH 64)
+ (STAR-LANG.COMPILER.CORE::INVOCATIONS 1000)
+ (STAR-LANG.COMPILER.CORE::GENERATED-NODES 100000)
+ (STAR-LANG.COMPILER.CORE::PATTERN-STEPS 100000)
+ (STAR-LANG.COMPILER.CORE::REPETITION-OUTPUT 10000)
+ (STAR-LANG.COMPILER.CORE::ORIGIN-DEPTH 64)
+ (STAR-LANG.COMPILER.CORE::MACRO-DEFINITIONS 1000)))
+#+end_src
+Undocumented in source.
+*** make-star-origin-frame
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(make-star-origin-frame (&KEY ((:KIND #:KIND) NIL) ((:SOURCE-ID #:SOURCE-ID) NIL)
+ ((:LIBRARY-NAME #:LIBRARY-NAME) NIL)
+ ((:LIBRARY-VERSION #:LIBRARY-VERSION) NIL)
+ ((:LIBRARY-DIGEST #:LIBRARY-DIGEST) NIL)
+ ((:IMPORT-SITE-SPAN #:IMPORT-SITE-SPAN) NIL) ((:MACRO-NAME #:MACRO-NAME) NIL)
+ ((:RULE-ID #:RULE-ID) NIL) ((:DEFINITION-SPAN #:DEFINITION-SPAN) NIL)
+ ((:INVOCATION-SPAN #:INVOCATION-SPAN) NIL)
+ ((:EXPANSION-ORDINAL #:EXPANSION-ORDINAL) NIL)
+ ((:OUTPUT-CONTEXT #:OUTPUT-CONTEXT) NIL) ((:PARENT #:PARENT) NIL)))
+#+end_src
+Undocumented in source.
+*** make-star-parser-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(make-star-parser-limits (&KEY (STAR-LANG.COMPILER.CORE::SOURCE-BYTES (* 16 1024 1024))
+ (STAR-LANG.COMPILER.CORE::NESTING-DEPTH 128)
+ (STAR-LANG.COMPILER.CORE::NODE-COUNT 100000)
+ (STAR-LANG.COMPILER.CORE::TOKEN-BYTES 65536)
+ (STAR-LANG.COMPILER.CORE::STRING-BYTES (* 4 1024 1024))
+ (STAR-LANG.COMPILER.CORE::COLLECTION-LENGTH 100000)
+ (STAR-LANG.COMPILER.CORE::NUMERIC-LITERAL-BYTES 1024)
+ (STAR-LANG.COMPILER.CORE::NUMERIC-MAGNITUDE (1- (EXPT 10 100)))))
+#+end_src
+Undocumented in source.
+*** make-star-syntax
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(make-star-syntax (&KEY ((:KIND #:KIND) NIL) ((:DATUM #:DATUM) NIL) ((:CHILDREN #:CHILDREN) NIL)
+ ((:SPAN #:SPAN) NIL) ((:SCOPES #:SCOPES) NIL) ((:ORIGIN #:ORIGIN) NIL)
+ ((:INTRODUCED-BY #:INTRODUCED-BY) NIL)
+ ((:EXPANSION-TRACE #:EXPANSION-TRACE) NIL)
+ ((:MACRO-DEPENDENCIES #:MACRO-DEPENDENCIES) NIL)))
+#+end_src
+Undocumented in source.
+*** merge-star-macro-environments
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(merge-star-macro-environments (&REST STAR-LANG.COMPILER.CORE::ENVIRONMENTS))
+#+end_src
+Undocumented in source.
+*** normalize-mailbox
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(normalize-mailbox (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** normalize-persistence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(normalize-persistence (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** normalize-restart
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(normalize-restart (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** normalize-runtime
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(normalize-runtime (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** normalize-type-expression
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(normalize-type-expression (STAR-LANG.COMPILER.CORE::VALUE STAR-LANG.COMPILER.CORE::LIBRARY-NAME
+ STAR-LANG.COMPILER.CORE::LOCAL-TYPES))
+#+end_src
+Undocumented in source.
+*** optional-option
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(optional-option (STAR-LANG.COMPILER.CORE::OPTIONS STAR-LANG.COMPILER.CORE::KEY))
+#+end_src
+Undocumented in source.
+*** plist-elements
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(plist-elements (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** plist-has-key-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(plist-has-key-p (STAR-LANG.COMPILER.CORE::PLIST STAR-LANG.COMPILER.CORE::KEY))
+#+end_src
+Undocumented in source.
+*** portable-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(portable-actor (STAR-LANG.COMPILER.CORE::ACTOR))
+#+end_src
+Undocumented in source.
+*** qualified-name-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(qualified-name-p (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** qualify-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(qualify-name (STAR-LANG.COMPILER.CORE::LIBRARY-NAME STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** read-star-syntax
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(read-star-syntax (STAR-LANG.COMPILER.CORE::SOURCE &KEY STAR-LANG.COMPILER.CORE::ORIGIN
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::SOURCE-ID PATHNAME))
+#+end_src
+Read exactly one StarLang unit. SOURCE is canonically UTF-8 octets; strings
+are encoded to UTF-8 first. Columns are one-based decoded-character columns,
+and byte spans are zero-based, half-open UTF-8 byte ranges.
+*** require-lower-camel-field-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(require-lower-camel-field-name (STAR-LANG.COMPILER.CORE::SYNTAX))
+#+end_src
+Undocumented in source.
+*** required-option
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(required-option (STAR-LANG.COMPILER.CORE::OPTIONS STAR-LANG.COMPILER.CORE::KEY
+ STAR-LANG.COMPILER.CORE::CONTEXT &OPTIONAL
+ STAR-LANG.COMPILER.CORE::CONDITION-TYPE))
+#+end_src
+Undocumented in source.
+*** star-expansion-trace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-expansion-trace (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::EXPANSION-LIMITS))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-column
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-column (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-line
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-line (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-pathname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-pathname (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-macro-dependencies
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-macro-dependencies (STAR-LANG.COMPILER.CORE::SYNTAX &KEY STAR-LANG.COMPILER.CORE::ENVIRONMENT
+ STAR-LANG.COMPILER.CORE::LIMITS STAR-LANG.COMPILER.CORE::EXPANSION-LIMITS))
+#+end_src
+Undocumented in source.
+*** star-origin-chain
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-chain (STAR-LANG.COMPILER.CORE::ORIGIN))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-definition-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-definition-span (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-expansion-ordinal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-expansion-ordinal (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-import-site-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-import-site-span (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-invocation-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-invocation-span (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-library-digest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-library-digest (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-library-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-library-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-library-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-library-version (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-macro-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-macro-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-output-context
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-output-context (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-parent
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-parent (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-rule-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-rule-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-origin-frame-source-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-origin-frame-source-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-collection-length
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-collection-length (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-nesting-depth
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-nesting-depth (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-node-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-node-count (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-numeric-literal-bytes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-numeric-literal-bytes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-numeric-magnitude
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-numeric-magnitude (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-source-bytes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-source-bytes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-string-bytes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-string-bytes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-parser-limits-token-bytes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-parser-limits-token-bytes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-end-byte
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-end-byte (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-end-column
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-end-column (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-end-line
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-end-line (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-map
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-map (STAR-LANG.COMPILER.CORE::SPAN))
+#+end_src
+Undocumented in source.
+*** star-source-span-pathname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-pathname (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-source-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-source-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-start-byte
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-start-byte (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-start-column
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-start-column (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-source-span-start-line
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-source-span-start-line (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-children
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-children (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-datum
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-datum (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-expansion-trace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-expansion-trace (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-introduced-by
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-introduced-by (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-macro-dependencies
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-macro-dependencies (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-origin
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-origin (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** star-syntax-scopes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-scopes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-source-map
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-source-map (STAR-LANG.COMPILER.CORE::SYNTAX))
+#+end_src
+Return a stable preorder source map. Node references are deterministic
+ordinals, never process-local object identities.
+*** star-syntax-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-span (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** star-syntax-to-datum
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-syntax-to-datum (STAR-LANG.COMPILER.CORE::SYNTAX))
+#+end_src
+Return plain host data for trusted compatibility code. This is lossy: spans,
+scope sets, origin frames, occurrence identity, and introduction metadata are
+discarded. It is never a StarLang source-reading operation.
+*** supported-binding-languages
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+Undocumented in source.
+*** syntax-atom
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(syntax-atom (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** syntax-elements
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(syntax-elements (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** syntax-head-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(syntax-head-name (STAR-LANG.COMPILER.CORE::SYNTAX))
+#+end_src
+Undocumented in source.
+*** syntax-list-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(syntax-list-p (STAR-LANG.COMPILER.CORE::VALUE))
+#+end_src
+Undocumented in source.
+*** trusted-form-to-star-syntax
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(trusted-form-to-star-syntax (STAR-LANG.COMPILER.CORE::FORM &KEY STAR-LANG.COMPILER.CORE::SOURCE-ID PATHNAME
+ STAR-LANG.COMPILER.CORE::ORIGIN))
+#+end_src
+Convert trusted Common Lisp test data to syntax objects without parsing it as
+StarLang source. The resulting nodes have no source span.
+*** validate-star-core
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(validate-star-core (STAR-LANG.COMPILER.CORE::SYNTAX &KEY
+ STAR-LANG.COMPILER.CORE::SPECIFICATION-GRAPH))
+#+end_src
+Validate the closed, versioned prototype core grammar without lowering it.
+
+* Generic Functions
+*** star-lang-core-error-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-code (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-details
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-details (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-message (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-origin
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-origin (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-phase
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-phase (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-related-spans
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-related-spans (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-span (CONDITION))
+#+end_src
+Undocumented in source.
+*** star-lang-core-error-syntax-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(star-lang-core-error-syntax-kind (CONDITION))
+#+end_src
+Undocumented in source.
+
+* Macros
+*** with-star-source-position
+:PROPERTIES:
+:KIND: macro
+:PACKAGE: STAR-LANG.COMPILER.CORE
+:END:
+#+begin_src lisp
+(with-star-source-position ((STAR-LANG.COMPILER.CORE::VALUE) &BODY STAR-LANG.COMPILER.CORE::BODY))
+#+end_src
+Undocumented in source.

@@ -1,0 +1,322 @@
+#+TITLE: API Reference — STARSCRAPE
+System: =star-scrape=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** html-adapter
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+- Slots: =name=, =parse-fn=, =select-fn=, =text-fn=, =attribute-fn=
+*** scrape-field
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+- Slots: =name=, =selector=, =extractor=, =attribute=, =many-p=, =required-p=
+*** scrape-plan
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+- Slots: =name=, =url=, =fields=, =headers=, =request-options=
+*** scrape-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+- Slots: =plan-name=, =url=, =final-url=, =status=, =fields=, =response-headers=
+
+* Conditions
+*** html-backend-unavailable-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+*** scrape-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+- Slots: =message=
+*** scrape-extraction-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSCRAPE
+:END:
+Undocumented in source.
+
+* Functions
+*** create-scraper-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(create-scraper-actor (STARSCRAPE::RUNTIME STARSCRAPE::NAME STARSCRAPE::HTTP-CLIENT
+ STARSCRAPE:HTML-ADAPTER &KEY STARSCRAPE::SERVICE-URI STARSCRAPE::METADATA))
+#+end_src
+Undocumented in source.
+*** execute-scrape
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(execute-scrape (STARSCRAPE::HTTP-CLIENT STARSCRAPE:HTML-ADAPTER STARSCRAPE::PLAN))
+#+end_src
+Undocumented in source.
+*** html-adapter-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(html-adapter-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** html-adapter-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(html-adapter-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** make-html-adapter
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(make-html-adapter (STARSCRAPE::NAME &KEY STARSCRAPE::PARSE STARSCRAPE::SELECT STARSCRAPE::TEXT
+ STARSCRAPE::ATTRIBUTE))
+#+end_src
+Undocumented in source.
+*** make-plump-clss-html-adapter
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+Create an HTML adapter backed by Plump, CLSS, and lQuery node helpers.
+The libraries are loaded only when this adapter is requested. Current CLSS
+uses QUERY; older releases used SELECT. Both are supported without making
+StarLang reader-dependent on either external package.
+*** make-scrape-field
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(make-scrape-field (STARSCRAPE::NAME STARSCRAPE::SELECTOR &KEY (STARSCRAPE::EXTRACTOR :TEXT)
+ STARSCRAPE::ATTRIBUTE STARSCRAPE::MANY STARSCRAPE::REQUIRED))
+#+end_src
+Undocumented in source.
+*** make-scrape-plan
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(make-scrape-plan (STARSCRAPE::NAME STARSCRAPE::URL STARSCRAPE::FIELDS &KEY STARSCRAPE::HEADERS
+ STARSCRAPE::REQUEST-OPTIONS))
+#+end_src
+Undocumented in source.
+*** make-scraper-actor-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(make-scraper-actor-definition (STARSCRAPE::NAME STARSCRAPE::HTTP-CLIENT STARSCRAPE:HTML-ADAPTER &KEY
+ STARSCRAPE::SERVICE-URI STARSCRAPE::METADATA))
+#+end_src
+Undocumented in source.
+*** scrape-field-attribute
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-attribute (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-field-extractor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-extractor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-field-many-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-many-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-field-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-field-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** scrape-field-required-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-required-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-field-selector
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-field-selector (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-plan-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-plan-fields (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-plan-headers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-plan-headers (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-plan-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-plan-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-plan-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-plan-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** scrape-plan-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-plan-url (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-fields (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-final-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-final-url (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** scrape-result-plan-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-plan-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-ref
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-ref (STARSCRAPE::RESULT STARSCRAPE::NAME &OPTIONAL STARSCRAPE::DEFAULT))
+#+end_src
+Undocumented in source.
+*** scrape-result-response-headers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-response-headers (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** scrape-result-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE
+:END:
+#+begin_src lisp
+(scrape-result-url (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.

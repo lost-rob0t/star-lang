@@ -1,0 +1,19 @@
+#+TITLE: API Reference — STARHTTPDEXADOR
+System: =star-http-dexador=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** make-dexador-http-client
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARHTTPDEXADOR
+:END:
+#+begin_src lisp
+(make-dexador-http-client (&KEY POOL (PROXY NIL) (TLS-POLICY :VERIFY)))
+#+end_src
+Create the first-class synchronous Dexador implementation of STAR-HTTP-PORT.
+
+POOL is an optional caller-owned Dexador connection pool.  When omitted, the
+client explicitly disables Dexador's process-global connection pool.  PROXY is
+client-local and defaults to NIL (direct connection).  TLS-POLICY is either
+:VERIFY (the default) or :INSECURE.

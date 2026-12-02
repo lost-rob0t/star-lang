@@ -1,0 +1,143 @@
+#+TITLE: API Reference — STARLOGICADAPTERSWI
+System: =star-logic-adapter-swi=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +swi-adapter-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+0.2.0
+
+* Types and Classes
+*** swi-backend
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+- Slots: =executable=, =version=, =version-banner=, =version-triplet=, =build-id=, =bootstrap-path=, =bootstrap-digest=, =descriptor=, =sessions=
+
+* Conditions
+*** swi-adapter-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+- Slots: =diagnostic=
+*** swi-authentication-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-backend-identity-mismatch-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-bootstrap-handshake-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-bootstrap-package-mismatch-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-executable-unavailable-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-malformed-startup-data-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-mqi-malformed-frame-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-mqi-malformed-response-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-shutdown-failure-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-socket-connection-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-unexpected-eof-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-unsupported-mqi-protocol-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-worker-crash-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-worker-exited-during-startup-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+*** swi-worker-launch-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+Undocumented in source.
+
+* Functions
+*** make-swi-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+#+begin_src lisp
+(make-swi-backend (&KEY SWIPL-EXECUTABLE))
+#+end_src
+Create a SWI backend pinned to one exact executable path.
+
+There is deliberately no PATH lookup fallback. BUILD-ID is SHA-256 over the
+resolved executable bytes; under Nix the exact store executable is also retained
+in descriptor metadata.
+*** swi-backend-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICADAPTERSWI
+:END:
+#+begin_src lisp
+(swi-backend-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.

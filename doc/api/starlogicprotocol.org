@@ -1,0 +1,573 @@
+#+TITLE: API Reference — STARLOGICPROTOCOL
+System: =star-logic-protocol=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +logic-backend-lisa+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+lisa
+*** +logic-backend-n-prolog+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+n-prolog
+*** +logic-backend-swi-prolog+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+swi-prolog
+*** +logic-operation-cancelled+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** +logic-operation-completed+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** +logic-operation-failed+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** +logic-operation-no-answer+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** +logic-operation-pending+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** +logic-operation-running+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** logic-backend-descriptor
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =id=, =version=, =build-id=, =semantic-profiles=, =capabilities=, =isolation-classes=, =hard-limits=, =cooperative-limits=, =metadata=
+*** logic-backend-registry
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =table=
+*** logic-selection-candidate
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =backend-id=, =status=, =reason=
+*** logic-selection-evidence
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =requested=, =semantic-profile=, =required-capabilities=, =required-hard-limits=, =required-isolation=, =candidates=, =selected=, =policy=
+*** logic-selection-request
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =backend-policy=, =semantic-profile=, =required-capabilities=, =required-hard-limits=, =required-isolation=
+
+* Conditions
+*** duplicate-logic-backend-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** invalid-logic-backend-descriptor-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** logic-backend-incompatible-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** logic-backend-not-found-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** logic-backend-selection-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** logic-session-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** star-logic-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+- Slots: =message=
+*** unsupported-logic-operation-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+
+* Functions
+*** find-logic-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(find-logic-backend (REGISTRY BACKEND-ID))
+#+end_src
+Undocumented in source.
+*** list-logic-backends
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(list-logic-backends (REGISTRY))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-build-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-build-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-capabilities (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-cooperative-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-cooperative-limits (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-hard-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-hard-limits (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-isolation-classes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-isolation-classes (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-metadata
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-metadata (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-semantic-profiles
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-semantic-profiles (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-version (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-backend-registry-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-registry-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** logic-selection-candidate-backend-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-candidate-backend-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-candidate-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-candidate-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** logic-selection-candidate-reason
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-candidate-reason (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-candidate-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-candidate-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-candidates
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-candidates (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-policy (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-requested
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-requested (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-required-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-required-capabilities (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-required-hard-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-required-hard-limits (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-required-isolation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-required-isolation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-selected
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-selected (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-semantic-profile
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-evidence-semantic-profile (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-backend-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-backend-policy (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-required-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-required-capabilities (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-required-hard-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-required-hard-limits (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-required-isolation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-required-isolation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** logic-selection-request-semantic-profile
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-selection-request-semantic-profile (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** make-logic-backend-descriptor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(make-logic-backend-descriptor (&KEY ID VERSION BUILD-ID SEMANTIC-PROFILES CAPABILITIES ISOLATION-CLASSES
+ HARD-LIMITS COOPERATIVE-LIMITS METADATA))
+#+end_src
+Undocumented in source.
+*** make-logic-backend-registry
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+Undocumented in source.
+*** make-logic-selection-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(make-logic-selection-request (&KEY (BACKEND-POLICY "auto") SEMANTIC-PROFILE REQUIRED-CAPABILITIES
+ REQUIRED-HARD-LIMITS REQUIRED-ISOLATION))
+#+end_src
+Undocumented in source.
+*** register-logic-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(register-logic-backend (REGISTRY BACKEND &KEY REPLACE))
+#+end_src
+Undocumented in source.
+*** select-logic-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(select-logic-backend (REGISTRY REQUEST))
+#+end_src
+Undocumented in source.
+*** unregister-logic-backend
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(unregister-logic-backend (REGISTRY BACKEND-ID))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** apply-logic-fact-delta
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(apply-logic-fact-delta (BACKEND SESSION DELTA))
+#+end_src
+Undocumented in source.
+*** cancel-logic-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(cancel-logic-operation (BACKEND SESSION OPERATION REASON))
+#+end_src
+Undocumented in source.
+*** close-logic-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(close-logic-session (BACKEND SESSION))
+#+end_src
+Undocumented in source.
+*** invoke-logic-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(invoke-logic-operation (BACKEND SESSION OPERATION-ID PARAMETERS &KEY LIMITS))
+#+end_src
+Undocumented in source.
+*** logic-backend-descriptor-of
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-descriptor-of (BACKEND))
+#+end_src
+Undocumented in source.
+*** logic-backend-health
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-backend-health (BACKEND))
+#+end_src
+Undocumented in source.
+*** logic-operation-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(logic-operation-status (BACKEND SESSION OPERATION))
+#+end_src
+Undocumented in source.
+*** next-logic-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(next-logic-result (BACKEND SESSION OPERATION))
+#+end_src
+Undocumented in source.
+*** open-logic-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICPROTOCOL
+:END:
+#+begin_src lisp
+(open-logic-session (BACKEND SESSION-ID &KEY PACKAGE-ID PACKAGE-DIGEST))
+#+end_src
+Undocumented in source.

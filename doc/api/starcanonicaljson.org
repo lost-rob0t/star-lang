@@ -1,0 +1,164 @@
+#+TITLE: API Reference — STARCANONICALJSON
+System: =star-canonical-json=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +json-false+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+*** +json-null+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+*** +json-true+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** json-array
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+- Slots: =values=
+*** json-object
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+- Slots: =entries=
+
+* Conditions
+*** invalid-canonical-json-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+*** star-canonical-json-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARCANONICALJSON
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** canonical-envelope-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(canonical-envelope-json (MANIFEST ENVELOPE))
+#+end_src
+Undocumented in source.
+*** canonical-json-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(canonical-json-string (VALUE))
+#+end_src
+Undocumented in source.
+*** canonical-lifecycle-envelope-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(canonical-lifecycle-envelope-json (MANIFEST ENVELOPE))
+#+end_src
+Undocumented in source.
+*** canonical-manifest-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(canonical-manifest-json (MANIFEST))
+#+end_src
+Undocumented in source.
+*** canonical-portable-json-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(canonical-portable-json-string (VALUE))
+#+end_src
+Encode protocol-owned opaque JSON values, retaining exact numeric tokens.
+*** json-array-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(json-array-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** json-array-values
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(json-array-values (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-object-entries
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(json-object-entries (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-object-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(json-object-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** make-json-array
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(make-json-array (VALUES))
+#+end_src
+Undocumented in source.
+*** make-json-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(make-json-object (ENTRIES))
+#+end_src
+Undocumented in source.
+*** write-canonical-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARCANONICALJSON
+:END:
+#+begin_src lisp
+(write-canonical-json (VALUE STREAM))
+#+end_src
+Undocumented in source.

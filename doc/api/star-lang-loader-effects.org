@@ -1,0 +1,75 @@
+#+TITLE: API Reference — STAR-LANG.LOADER.EFFECTS
+System: =starlang-compiler=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** resolver-effects
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+Undocumented in source.
+- Slots: =digest-file=, =fetch-to-file=
+
+* Functions
+*** digest-file-through-effects
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(digest-file-through-effects (STAR-LANG.LOADER.EFFECTS::EFFECTS PATHNAME))
+#+end_src
+Undocumented in source.
+*** fetch-to-file-through-effects
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(fetch-to-file-through-effects (STAR-LANG.LOADER.EFFECTS::EFFECTS STAR-LANG.LOADER.EFFECTS::URL
+ STAR-LANG.LOADER.EFFECTS::DESTINATION &KEY
+ STAR-LANG.LOADER.EFFECTS::MAXIMUM-BYTES
+ (STAR-LANG.LOADER.EFFECTS::MAXIMUM-REDIRECTS 5)
+ (STAR-LANG.LOADER.EFFECTS::CONNECT-TIMEOUT 10)
+ (STAR-LANG.LOADER.EFFECTS::READ-TIMEOUT 10)
+ (STAR-LANG.LOADER.EFFECTS::DEADLINE 60) STAR-LANG.LOADER.EFFECTS::PROXY))
+#+end_src
+Undocumented in source.
+*** make-resolver-effects
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(make-resolver-effects (&KEY STAR-LANG.LOADER.EFFECTS::DIGEST-FILE
+ STAR-LANG.LOADER.EFFECTS::FETCH-TO-FILE))
+#+end_src
+Undocumented in source.
+*** resolver-effects-digest-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(resolver-effects-digest-file (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** resolver-effects-fetch-to-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(resolver-effects-fetch-to-file (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** resolver-effects-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.LOADER.EFFECTS
+:END:
+#+begin_src lisp
+(resolver-effects-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.

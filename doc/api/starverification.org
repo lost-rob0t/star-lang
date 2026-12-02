@@ -1,0 +1,396 @@
+#+TITLE: API Reference — STARVERIFICATION
+System: =star-verification=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +claim-actor-accepts-message+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.actor.accepts-message
+*** +claim-actor-emits-message+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.actor.emits-message
+*** +claim-actor-protocol-conformant+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.actor.protocol-conformant
+*** +claim-document-domain-constraint-satisfied+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.document.domain-constraint-satisfied
+*** +claim-document-schema-conformant+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.document.schema-conformant
+*** +claim-document-valid-for-domain+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.document.valid-for-domain
+*** +claim-lifecycle-transition-valid+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.lifecycle.transition-valid
+*** +claim-poison-active-path-nonreturn+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.poison.active-path-nonreturn
+*** +claim-poison-terminal-disposition+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.poison.terminal-disposition
+*** +claim-subject-identity-bound+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.subject.identity-bound
+*** +claim-topology-hard-wait-acyclic+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.topology.hard-wait-acyclic
+*** +claim-topology-protocol-deadlock-free+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.topology.protocol-deadlock-free
+*** +claim-topology-protocol-progress+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.topology.protocol-progress
+*** +verification-certificate-schema+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+star.verify.certificate/1
+*** +verification-class-checked-conformance+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+checked-conformance
+*** +verification-class-evidence+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+evidence
+*** +verification-class-lifecycle-verified+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+lifecycle-verified
+*** +verification-class-model-checked+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+model-checked
+*** +verification-class-solver-certificate+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+solver-certificate
+*** +verification-class-theorem-artifact+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+theorem-artifact
+*** +verification-result-inconclusive+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+inconclusive
+*** +verification-result-invalid+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+invalid
+*** +verification-result-valid+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARVERIFICATION
+:END:
+valid
+
+* Types and Classes
+*** verification-certificate
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+- Slots: =schema=, =certificate-id=, =class=, =claim=, =subject-type=, =subject-hash=, =specification-digest=, =plan-digest=, =verifier=, =verifier-version=, =assumptions=, =bounds=, =evidence=, =result=
+
+* Conditions
+*** invalid-verification-certificate-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+*** star-verification-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** make-verification-certificate
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(make-verification-certificate (&KEY CERTIFICATE-ID CLASS CLAIM SUBJECT-TYPE SUBJECT-HASH SPECIFICATION-DIGEST
+ PLAN-DIGEST VERIFIER VERIFIER-VERSION (ASSUMPTIONS 'NIL) (BOUNDS 'NIL)
+ (EVIDENCE 'NIL) RESULT))
+#+end_src
+Undocumented in source.
+*** sha256-digest-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(sha256-digest-p (VALUE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-assumptions
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-assumptions (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-bounds
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-bounds (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-certificate-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-certificate-id (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-claim
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-claim (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-class
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-class (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-classes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+*** verification-certificate-evidence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-evidence (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-field-names
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+*** verification-certificate-fields
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-fields (CERTIFICATE))
+#+end_src
+Return the frozen portable field projection without serializing it as JSON.
+*** verification-certificate-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** verification-certificate-plan-digest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-plan-digest (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-result (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-results
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+*** verification-certificate-schema
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-schema (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-semantic-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-semantic-identity (CERTIFICATE))
+#+end_src
+Return the fields that define semantic certificate identity.
+
+This projection intentionally does not hash or serialize the certificate.
+STAR-CANONICAL-JSON remains the sole canonical JSON authority.
+*** verification-certificate-specification-digest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-specification-digest (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-subject-hash
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-subject-hash (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-subject-type
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-subject-type (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-verifier
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-verifier (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-certificate-verifier-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-certificate-verifier-version (CERTIFICATE))
+#+end_src
+Undocumented in source.
+*** verification-claim-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-claim-p (VALUE))
+#+end_src
+Undocumented in source.
+*** verification-claims
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+Undocumented in source.
+*** verification-class-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-class-p (VALUE))
+#+end_src
+Undocumented in source.
+*** verification-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARVERIFICATION
+:END:
+#+begin_src lisp
+(verification-result-p (VALUE))
+#+end_src
+Undocumented in source.

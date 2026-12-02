@@ -1,0 +1,159 @@
+#+TITLE: API Reference — STARADAPTERSDK
+System: =star-adapter-sdk=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** transport-delivery
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARADAPTERSDK
+:END:
+Undocumented in source.
+- Slots: =tag=, =envelope=, =redelivery-count=, =visible-at=
+*** transport-port
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARADAPTERSDK
+:END:
+Undocumented in source.
+- Slots: =name=, =receive-fn=, =publish-fn=, =ack-fn=, =requeue-fn=, =reject-fn=, =now-fn=
+
+* Conditions
+*** transport-port-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARADAPTERSDK
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** make-transport-delivery
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(make-transport-delivery (&KEY TAG ENVELOPE (REDELIVERY-COUNT 0) (VISIBLE-AT 0)))
+#+end_src
+%MAKE-TRANSPORT-DELIVERY under its portable name. Delivery tags carry the
+concrete transport's identity (string, integer, or keyword) and are opaque
+to the port contract.
+*** make-transport-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(make-transport-port (&KEY NAME RECEIVE PUBLISH ACK REQUEUE REJECT NOW))
+#+end_src
+Build a transport port from explicit operations. Every operation must be
+a function: the port is a contract, never a concrete socket or connection.
+*** transport-ack
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-ack (PORT DELIVERY))
+#+end_src
+Undocumented in source.
+*** transport-delivery-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-delivery-envelope (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** transport-delivery-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-delivery-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** transport-delivery-redelivery-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-delivery-redelivery-count (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** transport-delivery-tag
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-delivery-tag (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** transport-now
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-now (PORT))
+#+end_src
+Undocumented in source.
+*** transport-port-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-port-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** transport-port-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-port-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** transport-publish
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-publish (PORT ENVELOPE))
+#+end_src
+Undocumented in source.
+*** transport-receive
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-receive (PORT))
+#+end_src
+Undocumented in source.
+*** transport-reject
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-reject (PORT DELIVERY REASON))
+#+end_src
+Undocumented in source.
+*** transport-requeue
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARADAPTERSDK
+:END:
+#+begin_src lisp
+(transport-requeue (PORT DELIVERY REPLACEMENT-ENVELOPE DELAY-MS))
+#+end_src
+Undocumented in source.

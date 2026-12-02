@@ -1,0 +1,86 @@
+#+TITLE: API Reference — STARLEASE
+System: =star-lease=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** heartbeat-lease
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLEASE
+:END:
+Undocumented in source.
+- Slots: =clock-fn=, =timeout-ms=, =last-seen=
+
+* Conditions
+*** star-lease-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLEASE
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** heartbeat-lease-expired-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-expired-p (LEASE KEY &OPTIONAL (NOW (HEARTBEAT-LEASE-NOW LEASE))))
+#+end_src
+Undocumented in source.
+*** heartbeat-lease-last-seen-at
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-last-seen-at (LEASE KEY))
+#+end_src
+Undocumented in source.
+*** heartbeat-lease-note-seen
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-note-seen (LEASE KEY))
+#+end_src
+Undocumented in source.
+*** heartbeat-lease-now
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-now (LEASE))
+#+end_src
+Undocumented in source.
+*** heartbeat-lease-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** heartbeat-lease-timeout-ms
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(heartbeat-lease-timeout-ms (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** make-heartbeat-lease
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLEASE
+:END:
+#+begin_src lisp
+(make-heartbeat-lease (&KEY (TIMEOUT-MS 15000) CLOCK))
+#+end_src
+Undocumented in source.

@@ -1,0 +1,455 @@
+#+TITLE: API Reference — STARPROCESSPORT
+System: =star-process-port=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** managed-process
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =info=, =stdin=, =stdout=, =stderr=, =instance-id=, =generation=, =executable=, =reaped-p=, =exit-code=, =signal=
+*** process-cancellation-token
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =lock=, =requested-p=
+*** process-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =outcome=, =exit-code=, =signal=, =stdout=, =stderr=, =stdout-truncated-p=, =stderr-truncated-p=, =instance-id=, =generation=, =provenance=
+
+* Conditions
+*** invalid-process-command-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+*** process-cancelled-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+*** process-disposal-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =cause=
+*** process-exit-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+*** process-launch-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =cause=
+*** process-output-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =cause=
+*** process-port-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =message=
+*** process-result-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+- Slots: =result=
+*** process-timeout-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+
+* Functions
+*** cancel-process-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(cancel-process-operation (TOKEN))
+#+end_src
+Undocumented in source.
+*** dispose-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(dispose-process (PROCESS &KEY (TERMINATE-TIMEOUT 1.0d0)))
+#+end_src
+Unconditionally dispose of PROCESS, escalating to an urgent termination.
+
+This is the error-path primitive. Orderly protocol shutdown should happen
+before calling it; regardless, the child is reaped before this function returns.
+*** ensure-process-success
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(ensure-process-success (RESULT))
+#+end_src
+Return RESULT on success, otherwise signal a typed secret-safe lifecycle error.
+*** kill-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(kill-process (PROCESS))
+#+end_src
+Undocumented in source.
+*** launch-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(launch-process (EXECUTABLE ARGV &KEY DIRECTORY (ELEMENT-TYPE 'CHARACTER)
+ (EXTERNAL-FORMAT :UTF-8) (GENERATION 0)))
+#+end_src
+Launch EXECUTABLE with exact ARGV without shell interpolation.
+
+STDIN, STDOUT, and STDERR are separate streams. GENERATION is caller-owned
+lifecycle metadata; each launch receives a fresh process-local INSTANCE-ID.
+The returned process must be reaped with WAIT-PROCESS or DISPOSE-PROCESS.
+*** make-process-cancellation-token
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+Undocumented in source.
+*** managed-process-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(managed-process-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** process-alive-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-alive-p (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-cancellation-requested-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-cancellation-requested-p (TOKEN))
+#+end_src
+Undocumented in source.
+*** process-exit-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-exit-code (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-generation (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-instance-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-instance-id (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-provenance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-provenance (PROCESS))
+#+end_src
+Return secret-safe lifecycle provenance for PROCESS.
+
+ARGV, environment, working directory, and captured output are intentionally not
+part of provenance.
+*** process-reaped-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-reaped-p (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-result-exit-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-exit-code (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-generation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-instance-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-instance-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-outcome
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-outcome (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** process-result-provenance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-provenance (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-signal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-signal (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-stderr
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-stderr (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-stderr-truncated-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-stderr-truncated-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-stdout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-stdout (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-stdout-truncated-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-stdout-truncated-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** process-result-success-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-success-p (RESULT))
+#+end_src
+Undocumented in source.
+*** process-signal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-signal (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-stderr
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-stderr (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-stdin
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-stdin (PROCESS))
+#+end_src
+Undocumented in source.
+*** process-stdout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-stdout (PROCESS))
+#+end_src
+Undocumented in source.
+*** run-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(run-process (EXECUTABLE ARGV &KEY DIRECTORY TIMEOUT CANCELLATION-TOKEN (GENERATION 0)
+ (STDOUT-LIMIT 65536) (STDERR-LIMIT 65536) (POLL-INTERVAL 0.01d0)
+ (TERMINATE-TIMEOUT 1.0d0)))
+#+end_src
+Run an exact-argv subprocess with bounded text observation and lifecycle fencing.
+
+STDOUT-LIMIT and STDERR-LIMIT bound retained characters; output beyond either
+limit is drained and discarded so the child cannot block on a full pipe. TIMEOUT
+is a monotonic deadline budget. CANCELLATION-TOKEN may be cancelled from another
+thread. Timeout and cancellation always stop, escalate if necessary, and reap the
+child before returning a PROCESS-RESULT. After the owned root is reaped, output
+drain completion shares the bounded TERMINATE-TIMEOUT budget; inherited pipe
+writers cannot keep this invocation alive indefinitely.
+*** terminate-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(terminate-process (PROCESS))
+#+end_src
+Undocumented in source.
+*** wait-process
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(wait-process (PROCESS &KEY TIMEOUT (POLL-INTERVAL 0.01d0) (CLOSE-STREAMS T)))
+#+end_src
+Wait for PROCESS and reap it.
+
+Returns EXIT-CODE, :EXITED, and SIGNAL. With TIMEOUT, returns NIL and :TIMEOUT
+if the child is still running when the bounded wait expires. CLOSE-STREAMS is
+true by default; bounded collectors set it false until their drainers finish.
+
+* Generic Functions
+*** process-disposal-error-cause
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-disposal-error-cause (CONDITION))
+#+end_src
+Undocumented in source.
+*** process-launch-error-cause
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-launch-error-cause (CONDITION))
+#+end_src
+Undocumented in source.
+*** process-output-error-cause
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-output-error-cause (CONDITION))
+#+end_src
+Undocumented in source.
+*** process-port-error-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-port-error-message (CONDITION))
+#+end_src
+Undocumented in source.
+*** process-result-error-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARPROCESSPORT
+:END:
+#+begin_src lisp
+(process-result-error-result (CONDITION))
+#+end_src
+Undocumented in source.

@@ -1,0 +1,90 @@
+#+TITLE: API Reference — STARTRANSPORTZMQ
+System: =star-transport-zmq=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** zmq-endpoint-holder
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+Lifecycle holder for the raw ZeroMQ context and socket behind a port.
+- Slots: =ctx=, =socket=, =endpoint=, =kind=, =open-p=
+
+* Conditions
+*** zmq-transport-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** bind-zmq-rep-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(bind-zmq-rep-port (HOST &KEY (PORT-HINT 42220) (PORT-TRIES 64)))
+#+end_src
+Bind a REP endpoint on HOST, trying ports PORT-HINT upward until one
+binds. Returns (VALUES PORT HOLDER) where PORT satisfies the star-adapter-sdk
+transport port contract: transport-receive reads one request envelope
+string; transport-publish sends one reply envelope string.
+*** close-zmq-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(close-zmq-port (HOLDER))
+#+end_src
+Close the socket and destroy the ZeroMQ context. Idempotent.
+*** connect-zmq-req-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(connect-zmq-req-port (ENDPOINT))
+#+end_src
+Connect a REQ endpoint. Returns (VALUES PORT HOLDER): transport-publish
+sends one request envelope string; transport-receive reads the reply string.
+*** zmq-endpoint-holder-endpoint
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(zmq-endpoint-holder-endpoint (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** zmq-endpoint-holder-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(zmq-endpoint-holder-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** zmq-endpoint-holder-open-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(zmq-endpoint-holder-open-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** zmq-endpoint-holder-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARTRANSPORTZMQ
+:END:
+#+begin_src lisp
+(zmq-endpoint-holder-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.

@@ -1,0 +1,533 @@
+#+TITLE: API Reference — STARLOGICIR
+System: =star-logic-ir=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +logic-backend-auto+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICIR
+:END:
+auto
+*** +logic-operation-kinds+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** logic-call
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+- Slots: =operation-id=, =named-operation-id=, =operation-kind=, =semantic-profile=, =backend-policy=, =bindings=, =answer-policy=, =proof-policy=, =required-capabilities=, =required-hard-limits=, =required-isolation=, =package-identity=, =budget=, =source-span=
+*** logic-materialization-request
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+- Slots: =backend-policy=, =semantic-profile=, =required-capabilities=, =required-hard-limits=, =required-isolation=, =package-identity=, =proof-policy=
+*** logic-package-identity
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+- Slots: =package-id=, =package-version=, =package-digest=, =mapping-id=, =mapping-digest=
+*** materialized-logic-call
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+- Slots: =logic-call=, =backend-id=, =backend-version=, =backend-build-id=, =selection-evidence=, =package-identity=
+
+* Conditions
+*** invalid-logic-backend-policy-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+*** invalid-logic-operation-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+*** invalid-logic-package-identity-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+*** invalid-logic-value-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+*** logic-ir-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+- Slots: =message=
+*** logic-materialized-backend-change-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLOGICIR
+:END:
+Undocumented in source.
+
+* Functions
+*** ensure-materialized-backend-compatible
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(ensure-materialized-backend-compatible (PLAN BACKEND))
+#+end_src
+Undocumented in source.
+*** logic-backend-policy-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-backend-policy-p (VALUE))
+#+end_src
+Undocumented in source.
+*** logic-call-answer-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-answer-policy (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-backend-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-backend-policy (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-bindings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-bindings (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-budget
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-budget (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-canonical-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-canonical-json (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-json-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-json-object (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-materialization-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-materialization-request (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-named-operation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-named-operation-id (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-operation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-operation-id (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-operation-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-operation-kind (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-p (VALUE))
+#+end_src
+Undocumented in source.
+*** logic-call-package-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-package-identity (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-proof-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-proof-policy (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-required-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-required-capabilities (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-required-hard-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-required-hard-limits (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-required-isolation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-required-isolation (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-semantic-profile
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-semantic-profile (CALL))
+#+end_src
+Undocumented in source.
+*** logic-call-source-span
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-call-source-span (CALL))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-backend-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-backend-policy (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-p (VALUE))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-package-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-package-identity (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-proof-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-proof-policy (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-required-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-required-capabilities (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-required-hard-limits
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-required-hard-limits (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-required-isolation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-required-isolation (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-materialization-request-semantic-profile
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-materialization-request-semantic-profile (REQUEST))
+#+end_src
+Undocumented in source.
+*** logic-operation-kind-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-operation-kind-p (VALUE))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-mapping-digest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-mapping-digest (IDENTITY))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-mapping-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-mapping-id (IDENTITY))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-p (VALUE))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-package-digest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-package-digest (IDENTITY))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-package-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-package-id (IDENTITY))
+#+end_src
+Undocumented in source.
+*** logic-package-identity-package-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-package-identity-package-version (IDENTITY))
+#+end_src
+Undocumented in source.
+*** logic-selection-evidence-json-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-selection-evidence-json-object (EVIDENCE))
+#+end_src
+Undocumented in source.
+*** make-logic-call
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(make-logic-call (&KEY OPERATION-ID NAMED-OPERATION-ID OPERATION-KIND SEMANTIC-PROFILE
+ BACKEND-POLICY BINDINGS ANSWER-POLICY PROOF-POLICY REQUIRED-CAPABILITIES
+ REQUIRED-HARD-LIMITS REQUIRED-ISOLATION PACKAGE-IDENTITY BUDGET SOURCE-SPAN))
+#+end_src
+Undocumented in source.
+*** make-logic-package-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(make-logic-package-identity (&KEY PACKAGE-ID PACKAGE-VERSION PACKAGE-DIGEST MAPPING-ID MAPPING-DIGEST))
+#+end_src
+Undocumented in source.
+*** materialize-logic-call
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialize-logic-call (CALL REGISTRY))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-backend-build-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-backend-build-id (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-backend-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-backend-id (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-backend-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-backend-version (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-canonical-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-canonical-json (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-json-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-json-object (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-logic-call
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-logic-call (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-p (VALUE))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-package-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-package-identity (PLAN))
+#+end_src
+Undocumented in source.
+*** materialized-logic-call-selection-evidence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(materialized-logic-call-selection-evidence (PLAN))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** logic-ir-error-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLOGICIR
+:END:
+#+begin_src lisp
+(logic-ir-error-message (CONDITION))
+#+end_src
+Undocumented in source.
