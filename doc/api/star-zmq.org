@@ -1,0 +1,150 @@
+#+TITLE: API Reference — STAR-ZMQ
+System: =star-zmq=
+#+OPTIONS: toc:2 num:nil
+
+* Conditions
+*** socket-owner-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ
+:END:
+Undocumented in source.
+*** transport-limit-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ
+:END:
+Undocumented in source.
+*** zmq-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ
+:END:
+Undocumented in source.
+- Slots: =code=, =operation=, =text=
+
+* Functions
+*** bind-endpoint
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(bind-endpoint (SOCKET ENDPOINT))
+#+end_src
+Undocumented in source.
+*** close-context
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(close-context (CONTEXT))
+#+end_src
+Refuse to terminate with live sockets: this must not deadlock shutdown.
+*** close-socket
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(close-socket (SOCKET))
+#+end_src
+Undocumented in source.
+*** connect-endpoint
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(connect-endpoint (SOCKET ENDPOINT))
+#+end_src
+Undocumented in source.
+*** library-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+Undocumented in source.
+*** make-context
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+Create the one context managed by this binding in this Lisp process.
+*** open-socket
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(open-socket (CONTEXT KIND &KEY IDENTITY (TIMEOUT-MS 1000) (HIGH-WATER-MARK 64)
+ (PAYLOAD-LIMIT 1048576)))
+#+end_src
+Open a single-owner ROUTER or DEALER. Timeout/HWM values are always finite.
+*** poll-readable
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(poll-readable (SOCKET TIMEOUT-MS))
+#+end_src
+Wait up to TIMEOUT-MS. NIL also permits an interrupted/spurious wakeup.
+The caller owns an absolute deadline; this function never resets or retries it.
+*** receive-frames
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(receive-frames (SOCKET))
+#+end_src
+Read exactly the route/body shape. Truncation and extra parts close the socket.
+*** send-frames
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(send-frames (SOCKET FRAMES))
+#+end_src
+Queue one payload (DEALER) or routing-id + payload (ROUTER); not a delivery ACK.
+*** set-socket-timeout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(set-socket-timeout (SOCKET TIMEOUT-MS))
+#+end_src
+Set both I/O budgets on the owner thread. Never enable infinite I/O.
+*** socket-open-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(socket-open-p (SOCKET))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** zmq-error-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(zmq-error-code (CONDITION))
+#+end_src
+Undocumented in source.
+*** zmq-error-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ
+:END:
+#+begin_src lisp
+(zmq-error-operation (CONDITION))
+#+end_src
+Undocumented in source.

@@ -1,0 +1,85 @@
+#+TITLE: API Reference — STAR-ZMQ-RUNTIME
+System: =star-zmq-runtime=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** zmq-actor-binding
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+Undocumented in source.
+- Slots: =runtime=, =actor-ir=, =manifest=, =context=, =executable=, =identity=, =timeout-ms=, =actor=, =peer=, =peer-generation=, =closed-p=
+
+* Conditions
+*** closed-zmq-actor-binding-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+Undocumented in source.
+*** invalid-zmq-actor-ir-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+Undocumented in source.
+*** zmq-runtime-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** close-zmq-actor-binding
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+#+begin_src lisp
+(close-zmq-actor-binding (BINDING))
+#+end_src
+Close the concrete peer owned by BINDING. This never replays queued work.
+*** materialize-zmq-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+#+begin_src lisp
+(materialize-zmq-actor (RUNTIME ACTOR-IR MANIFEST CONTEXT EXECUTABLE &KEY IDENTITY (TIMEOUT-MS 5000)))
+#+end_src
+Materialize compiled external ACTOR-IR as a real mailbox-backed StarLang proxy.
+
+The compiler IR remains external and transport-neutral. This adapter owns only
+the concrete ZMQ effect. STarlang-runtime remains the mailbox, generation,
+admission and deterministic dispatch authority; star-zmq-actors remains the
+process/wire transport authority.
+*** zmq-actor-binding-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+#+begin_src lisp
+(zmq-actor-binding-actor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** zmq-actor-binding-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+#+begin_src lisp
+(zmq-actor-binding-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** zmq-actor-binding-peer-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-RUNTIME
+:END:
+#+begin_src lisp
+(zmq-actor-binding-peer-generation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.

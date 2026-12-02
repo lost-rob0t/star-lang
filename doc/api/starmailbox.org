@@ -1,0 +1,189 @@
+#+TITLE: API Reference — STARMAILBOX
+System: =star-mailbox=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** mailbox
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARMAILBOX
+:END:
+Undocumented in source.
+- Slots: =capacity=, =front=, =rear=, =depth=, =closed-p=
+*** mailbox-delivery
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARMAILBOX
+:END:
+Undocumented in source.
+- Slots: =status=, =depth=, =capacity=
+
+* Conditions
+*** invalid-mailbox-capacity-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARMAILBOX
+:END:
+Undocumented in source.
+*** star-mailbox-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARMAILBOX
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** clear-mailbox
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(clear-mailbox (MAILBOX))
+#+end_src
+Undocumented in source.
+*** close-mailbox
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(close-mailbox (MAILBOX &KEY (DISCARD-P NIL)))
+#+end_src
+Undocumented in source.
+*** mailbox-capacity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-capacity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-closed-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-closed-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-delivery-accepted-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-delivery-accepted-p (DELIVERY))
+#+end_src
+Undocumented in source.
+*** mailbox-delivery-capacity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-delivery-capacity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-delivery-depth
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-delivery-depth (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-delivery-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-delivery-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** mailbox-delivery-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-delivery-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-depth
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-depth (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** mailbox-empty-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-empty-p (MAILBOX))
+#+end_src
+Undocumented in source.
+*** mailbox-full-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-full-p (MAILBOX))
+#+end_src
+Undocumented in source.
+*** mailbox-offer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-offer (MAILBOX MESSAGE))
+#+end_src
+Offer MESSAGE without executing a consumer. Returns a typed delivery result.
+*** mailbox-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** mailbox-poll
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-poll (MAILBOX))
+#+end_src
+Remove the oldest queued message. The caller is the single mailbox consumer.
+*** mailbox-snapshot
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(mailbox-snapshot (MAILBOX))
+#+end_src
+Return queued messages in FIFO order without mutating the mailbox.
+*** make-mailbox
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARMAILBOX
+:END:
+#+begin_src lisp
+(make-mailbox (CAPACITY))
+#+end_src
+Undocumented in source.

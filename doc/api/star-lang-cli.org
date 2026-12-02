@@ -1,0 +1,48 @@
+#+TITLE: API Reference — STAR-LANG.CLI
+System: =starlang-cli=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** compile-program-manifest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.CLI
+:END:
+#+begin_src lisp
+(compile-program-manifest (FILE &KEY (LIBRARY-NAME (PATHNAME-NAME FILE)) (LIBRARY-VERSION "1")))
+#+end_src
+Compile the single-actor .star unit FILE and return its portable manifest.
+*** run-actor-program
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.CLI
+:END:
+#+begin_src lisp
+(run-actor-program (MANIFEST ACTOR-IR &KEY (PACKAGE-NAME "CL-USER") (EVAL-FORMS 'NIL)
+ (LOAD-FILES 'NIL)))
+#+end_src
+Materialize the compiled actor program on the real deterministic wire
+dispatcher: evaluate trusted host-side --load files then --eval forms with
+*package* bound to PACKAGE-NAME, resolve and register every native handler
+from that package, and drain the dispatcher queue. Returns
+(values dispatcher actor-count processed-count).
+*** run-cli
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.CLI
+:END:
+#+begin_src lisp
+(run-cli (ARGV))
+#+end_src
+Execute the starlang command surface for ARGV (uiop:command-line-arguments)
+and return the integer exit code: 0 success, 1 runtime or diagnostic failure,
+2 usage error. The caller script quits with the returned code.
+*** usage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-LANG.CLI
+:END:
+#+begin_src lisp
+(usage (&OPTIONAL (STREAM *STANDARD-OUTPUT*)))
+#+end_src
+Undocumented in source.

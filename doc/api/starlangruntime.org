@@ -1,0 +1,1223 @@
+#+TITLE: API Reference — STARLANGRUNTIME
+System: =starlang-runtime=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** actor-definition
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =name=, =service-uri=, =resource-uri=, =kind=, =handler=, =accepts=, =produces=, =input-validator=, =output-validator=, =initial-state=, =restart-policy=, =mailbox-capacity=, =states=, =metadata=
+*** actor-instance
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =definition=, =owner=, =status=, =data=, =generation=, =completion-incarnation=, =invocation-count=, =last-error=, =mailbox=, =processing-p=
+*** delivery-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =status=, =reference=, =depth=, =capacity=
+*** deterministic-dispatcher
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =manifest=, =actors=, =queue=, =emitted=, =idempotency=, =cancelled-messages=, =cancelled-correlations=, =handler-count=, =sequence=, =now=
+*** dispatch-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =status=, =reference=, =correlation-id=, =value=, =condition=
+*** domain-server-engine
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =definition=, =tools=, =tool-runner=, =handlers=, =initializer=, =instances=
+*** domain-server-instance
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =key=, =state=
+*** runtime
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =actors-by-name=, =actors-by-uri=, =actor-order=, =sequence=, =status=
+*** runtime-directory-port
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =snapshot-fn=
+*** tool-runner-port
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =run-fn=
+
+* Conditions
+*** actor-already-registered-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-ask-timeout-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-contract-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-definition-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-external-dispatch-required-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-mailbox-full-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-not-found-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-runtime-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =message=
+*** actor-stale-completion-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-stale-reference-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** actor-stopped-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** body-effect-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** body-fail-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+- Slots: =code=, =detail=
+*** body-unknown-message-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** domain-server-core-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** domain-tool-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** runtime-directory-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** runtime-directory-service-not-found-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** runtime-directory-service-unavailable-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** wire-dispatcher-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** wire-dispatcher-idempotency-conflict-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** wire-dispatcher-invalid-actor-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+
+* Functions
+*** actor-definition-accepts
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-accepts (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-mailbox-capacity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-mailbox-capacity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-metadata
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-metadata (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-name (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** actor-definition-produces
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-produces (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-resource-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-resource-uri (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-restart-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-restart-policy (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-service-uri (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-definition-states
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-definition-states (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-data
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-data (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-definition (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-generation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-invocation-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-invocation-count (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-last-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-last-error (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-instance-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** actor-instance-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-instance-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** actor-mailbox-depth
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-mailbox-depth (ACTOR))
+#+end_src
+Undocumented in source.
+*** actor-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-reference (ACTOR))
+#+end_src
+Undocumented in source.
+*** actor-running-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(actor-running-p (ACTOR))
+#+end_src
+Undocumented in source.
+*** advance-dispatcher-clock
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(advance-dispatcher-clock (DISPATCHER NOW))
+#+end_src
+Undocumented in source.
+*** ask
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(ask (RUNTIME TARGET MESSAGE &KEY (TIMEOUT-STEPS 1000)))
+#+end_src
+Send through the normal mailbox and await a correlated reply/error.
+TIMEOUT-STEPS is deterministic scheduler work, not wall-clock time.
+*** command-idempotency-identity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(command-idempotency-identity (COMMAND))
+#+end_src
+Undocumented in source.
+*** command-idempotency-record
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(command-idempotency-record (DISPATCHER COMMAND))
+#+end_src
+Undocumented in source.
+*** complete-dispatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(complete-dispatch (&KEY MESSAGE-TYPE PAYLOAD))
+#+end_src
+Undocumented in source.
+*** create-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(create-actor (RUNTIME DEFINITION))
+#+end_src
+Compatibility name for SPAWN.
+*** create-external-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(create-external-actor (RUNTIME NAME SERVICE-URI &REST OPTIONS))
+#+end_src
+Undocumented in source.
+*** create-native-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(create-native-actor (RUNTIME NAME HANDLER &REST OPTIONS))
+#+end_src
+Undocumented in source.
+*** defer-dispatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** deferred-dispatch-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deferred-dispatch-status (DISPATCHER COMMAND))
+#+end_src
+Undocumented in source.
+*** delivery-result-capacity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(delivery-result-capacity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** delivery-result-depth
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(delivery-result-depth (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** delivery-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(delivery-result-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** delivery-result-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(delivery-result-reference (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** delivery-result-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(delivery-result-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-emitted
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-emitted (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-handler-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-handler-count (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-idempotency
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-idempotency (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-manifest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-manifest (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-now
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-now (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-queue
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-queue (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** deterministic-dispatcher-sequence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(deterministic-dispatcher-sequence (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatch-next
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-next (RUNTIME TARGET))
+#+end_src
+Execute at most one FIFO message for TARGET. Never re-enters a busy actor.
+*** dispatch-result-condition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-condition (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatch-result-correlation-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-correlation-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatch-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** dispatch-result-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-reference (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatch-result-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatch-result-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatch-result-value (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** dispatcher-emit
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatcher-emit (DISPATCHER ENVELOPE))
+#+end_src
+Undocumented in source.
+*** dispatcher-next-message-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(dispatcher-next-message-id (DISPATCHER PREFIX))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-definition (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-handlers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-handlers (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-initializer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-initializer (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-instance-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-instance-count (ENGINE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-instance-state
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-instance-state (ENGINE KEY))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-instances
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-instances (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-tool-runner
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-tool-runner (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-engine-tools
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-engine-tools (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-instance-key
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-instance-key (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** domain-server-instance-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-instance-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** domain-server-instance-state
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(domain-server-instance-state (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** drain-dispatcher-emitted
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(drain-dispatcher-emitted (DISPATCHER))
+#+end_src
+Undocumented in source.
+*** fail-dispatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(fail-dispatch (&KEY CODE MESSAGE RETRYABLE DETAILS))
+#+end_src
+Undocumented in source.
+*** find-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(find-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+*** finish-deferred-dispatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(finish-deferred-dispatch (DISPATCHER COMMAND RESULT))
+#+end_src
+Undocumented in source.
+*** instantiate-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(instantiate-actor (DEFINITION))
+#+end_src
+Undocumented in source.
+*** invoke-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(invoke-actor (RUNTIME TARGET MESSAGE))
+#+end_src
+Compatibility API. Invocation now uses ASK and therefore the real mailbox path.
+*** invoke-domain-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(invoke-domain-operation (ENGINE KEY MESSAGE-TYPE PAYLOAD))
+#+end_src
+Undocumented in source.
+*** make-body-actor-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-body-actor-definition (ACTOR-IR &KEY INPUT-VALIDATOR OUTPUT-VALIDATOR))
+#+end_src
+Materialize a compiled body actor's IR into an executable definition.
+*** make-deterministic-dispatcher
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-deterministic-dispatcher (MANIFEST &KEY (NOW "1970-01-01T00:00:00Z")))
+#+end_src
+Undocumented in source.
+*** make-domain-server-engine
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-domain-server-engine (&KEY DEFINITION TOOLS TOOL-RUNNER HANDLERS INITIALIZER))
+#+end_src
+Undocumented in source.
+*** make-domain-server-instance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-domain-server-instance (&KEY KEY STATE))
+#+end_src
+Undocumented in source.
+*** make-external-actor-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-external-actor-definition (NAME SERVICE-URI &KEY ACCEPTS PRODUCES INPUT-VALIDATOR OUTPUT-VALIDATOR
+ (RESTART-POLICY :PERMANENT) (MAILBOX-CAPACITY 128) METADATA))
+#+end_src
+Undocumented in source.
+*** make-native-actor-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-native-actor-definition (NAME HANDLER &KEY SERVICE-URI ACCEPTS PRODUCES INPUT-VALIDATOR
+ OUTPUT-VALIDATOR INITIAL-STATE (RESTART-POLICY :PERMANENT)
+ (MAILBOX-CAPACITY 128) METADATA))
+#+end_src
+Undocumented in source.
+*** make-runtime
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+Undocumented in source.
+*** make-runtime-directory-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-runtime-directory-port (&KEY SNAPSHOT))
+#+end_src
+Undocumented in source.
+*** make-tool-runner-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(make-tool-runner-port (&KEY RUN))
+#+end_src
+Undocumented in source.
+*** process-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(process-command (DISPATCHER COMMAND))
+#+end_src
+Undocumented in source.
+*** redeliver-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(redeliver-command (DISPATCHER COMMAND &KEY MESSAGE-ID))
+#+end_src
+Undocumented in source.
+*** register-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(register-actor (RUNTIME ACTOR))
+#+end_src
+Undocumented in source.
+*** register-dispatch-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(register-dispatch-actor (DISPATCHER ACTOR-NAME HANDLER))
+#+end_src
+Undocumented in source.
+*** resolve-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(resolve-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+*** resolve-star-resource-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(resolve-star-resource-uri (PORT CONTEXT URI-VALUE))
+#+end_src
+Resolve one canonical hierarchical resource URI against the local
+runtime directory. Liveness stays separate from semantic identity: a
+registered but non-alive entry is typed unavailable, not unknown.
+*** resolve-star-service-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(resolve-star-service-uri (PORT CONTEXT URI-VALUE))
+#+end_src
+Undocumented in source.
+*** restart-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(restart-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+*** retry-dispatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(retry-dispatch (&KEY RETRY-AFTER-MS REASON))
+#+end_src
+Undocumented in source.
+*** run-dispatcher
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(run-dispatcher (DISPATCHER))
+#+end_src
+Undocumented in source.
+*** run-dispatcher-next
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(run-dispatcher-next (DISPATCHER))
+#+end_src
+Undocumented in source.
+*** run-domain-tool
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(run-domain-tool (RUNNER TOOL REQUEST))
+#+end_src
+Undocumented in source.
+*** run-until-idle
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(run-until-idle (RUNTIME))
+#+end_src
+Deterministically drain one message per actor per round until no work remains.
+*** runtime-actor-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(runtime-actor-count (RUNTIME))
+#+end_src
+Undocumented in source.
+*** runtime-directory-port-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(runtime-directory-port-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** runtime-directory-snapshot
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(runtime-directory-snapshot (PORT CONTEXT))
+#+end_src
+Undocumented in source.
+*** runtime-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(runtime-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** runtime-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(runtime-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** set-command-idempotency-record
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(set-command-idempotency-record (DISPATCHER COMMAND RECORD))
+#+end_src
+Undocumented in source.
+*** shutdown-runtime
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(shutdown-runtime (RUNTIME))
+#+end_src
+Terminally stop all registered actors and reject future spawns/restarts.
+*** spawn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(spawn (RUNTIME DEFINITION))
+#+end_src
+Instantiate and register one actor in the runtime.
+*** start-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(start-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+*** stop-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(stop-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+*** submit-dispatch-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(submit-dispatch-envelope (DISPATCHER ENVELOPE))
+#+end_src
+Undocumented in source.
+*** tell
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(tell (RUNTIME TARGET MESSAGE))
+#+end_src
+Enqueue MESSAGE without executing the receiver handler synchronously.
+*** tool-command-argv
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(tool-command-argv (TOOL REQUEST))
+#+end_src
+Undocumented in source.
+*** tool-runner-port-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(tool-runner-port-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** tool-runner-port-run-fn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(tool-runner-port-run-fn (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** unregister-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(unregister-actor (RUNTIME TARGET))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** body-fail-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(body-fail-code (CONDITION))
+#+end_src
+Undocumented in source.
+*** body-fail-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARLANGRUNTIME
+:END:
+#+begin_src lisp
+(body-fail-message (CONDITION))
+#+end_src
+Undocumented in source.

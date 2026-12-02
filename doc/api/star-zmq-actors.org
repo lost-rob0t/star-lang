@@ -1,0 +1,112 @@
+#+TITLE: API Reference — STAR-ZMQ-ACTORS
+System: =star-zmq-actors=
+#+OPTIONS: toc:2 num:nil
+
+* Conditions
+*** peer-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+Undocumented in source.
+*** peer-exited-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+Undocumented in source.
+*** peer-protocol-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+Undocumented in source.
+*** peer-timeout-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+Undocumented in source.
+*** wire-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+Undocumented in source.
+
+* Functions
+*** close-peer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(close-peer (PEER))
+#+end_src
+Close an owner-thread session. OS termination/reaping stays in star-process-port.
+*** decode-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(decode-envelope (STAR-ACTOR-WIRE::MANIFEST STAR-ACTOR-WIRE::BYTES))
+#+end_src
+Decode a bounded JSON frame, preserving payload key spelling and no new schema.
+*** encode-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(encode-envelope (STAR-ACTOR-WIRE::MANIFEST STAR-ACTOR-WIRE::ENVELOPE))
+#+end_src
+Use the canonical serializer and authoritative manifest validation unchanged.
+*** open-peer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(open-peer (CONTEXT EXECUTABLE ENDPOINT IDENTITY ACTOR MANIFEST &KEY (GENERATION 0)
+ (TIMEOUT-MS 5000)))
+#+end_src
+Launch a local version-1 example actor and require a generation-bound readiness event.
+
+CONTEXT is host-owned. GENERATION is supplied by the existing supervisor; this
+port defines no restart/replay policy. IPC directory ownership is the caller's
+responsibility. A routing identity is not authentication. Only local endpoints
+accepted by star-zmq are allowed, excluding process-local inproc. The returned
+session is single-owner.
+*** peer-generation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(peer-generation (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** peer-live-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(peer-live-p (PEER))
+#+end_src
+Undocumented in source.
+*** peer-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ZMQ-ACTORS
+:END:
+#+begin_src lisp
+(peer-request (PEER ENVELOPE &KEY (TIMEOUT-MS 5000)))
+#+end_src
+Send one command and await its correlated reply. Never retry automatically.
+
+Timeout, peer exit, malformed replies and stale routes close the session. A
+failed request can have an UNKNOWN execution outcome; the existing journal and
+idempotency authority, not this port, decides whether another attempt is safe.
+The example worker does not support lifecycle deadlines; reject them before send.

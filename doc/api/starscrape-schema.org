@@ -1,0 +1,71 @@
+#+TITLE: API Reference — STARSCRAPE.SCHEMA
+System: =star-scrape=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +scraper-manifest-schema+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+org.starscrape/scraper-manifest@1
+*** +scraper-manifest-wire-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+Undocumented in source.
+
+* Conditions
+*** scraper-policy-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+Undocumented in source.
+*** scraper-schema-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** compile-scraper-manifest
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+#+begin_src lisp
+(compile-scraper-manifest (VOCABULARY POLICY))
+#+end_src
+Validate POLICY (plain Lisp data; keyword plists, lists, strings,
+integers, booleans) against the portable VOCABULARY manifest and emit
+the deterministic data-only scraper manifest. The generic portable-wire
+validator enforces every vocabulary contract (types, required fields,
+unknown-field rejection, enum membership, scalar bounds); the closed
+policy gate then enforces the domain rules the vocabulary cannot
+express. Both must pass before the manifest exists.
+*** load-scraper-vocabulary
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+#+begin_src lisp
+(load-scraper-vocabulary (PATHNAME &KEY EXPECTED-NAME))
+#+end_src
+Load the scraper vocabulary .star file through the closed StarLang
+pipeline (read, expand, validate, compile) and return its portable
+manifest as the first value and the compiled spec-library IR as the
+second. EXPECTED-NAME, when given, must equal the spec-library name.
+*** scraper-manifest-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSCRAPE.SCHEMA
+:END:
+#+begin_src lisp
+(scraper-manifest-json (MANIFEST))
+#+end_src
+Serialize a scraper manifest to canonical JSON (RFC 8785-style
+sorted keys, lower camelCase field keys).

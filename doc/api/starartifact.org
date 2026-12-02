@@ -1,0 +1,159 @@
+#+TITLE: API Reference — STARARTIFACT
+System: =star-artifact=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** json-file-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARARTIFACT
+:END:
+Undocumented in source.
+- Slots: =status=, =collection=, =id=, =path=
+*** json-file-write
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARARTIFACT
+:END:
+Undocumented in source.
+- Slots: =collection=, =id=, =document=
+
+* Conditions
+*** invalid-json-file-record-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARARTIFACT
+:END:
+Undocumented in source.
+*** json-file-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARARTIFACT
+:END:
+Undocumented in source.
+- Slots: =message=
+*** json-file-write-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARARTIFACT
+:END:
+Undocumented in source.
+
+* Functions
+*** create-json-file-writer-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(create-json-file-writer-actor (RUNTIME NAME ROOT &KEY SERVICE-URI METADATA))
+#+end_src
+Undocumented in source.
+*** json-file-result-collection
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-result-collection (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-result-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-result-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-result-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-result-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** json-file-result-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-result-path (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-result-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-result-status (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-write-collection
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-write-collection (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-write-document
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-write-document (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-write-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-write-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-file-write-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(json-file-write-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** make-json-file-write
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(make-json-file-write (COLLECTION ID DOCUMENT))
+#+end_src
+Undocumented in source.
+*** make-json-file-writer-actor-definition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(make-json-file-writer-actor-definition (NAME ROOT &KEY SERVICE-URI METADATA))
+#+end_src
+Undocumented in source.
+*** write-json-file-record
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARARTIFACT
+:END:
+#+begin_src lisp
+(write-json-file-record (ROOT WRITE))
+#+end_src
+Undocumented in source.

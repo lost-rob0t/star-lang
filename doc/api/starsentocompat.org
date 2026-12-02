@@ -1,0 +1,331 @@
+#+TITLE: API Reference — STARSENTOCOMPAT
+System: =star-sento-compat=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** runtime-port
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+- Slots: =spawn-fn=, =tell-fn=, =ask-fn=, =stop-fn=, =watch-fn=, =unwatch-fn=, =link-fn=, =resolve-fn=, =mailbox-metrics-fn=, =shutdown-fn=
+
+* Conditions
+*** sento-ask-failure-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+- Slots: =cause=
+*** sento-backend-unavailable-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+*** star-sento-compat-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+- Slots: =message=
+*** unsupported-sento-operation-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+
+* Functions
+*** make-runtime-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(make-runtime-port (&KEY SPAWN TELL ASK STOP WATCH UNWATCH LINK RESOLVE MAILBOX-METRICS SHUTDOWN))
+#+end_src
+Undocumented in source.
+*** make-sento-runtime-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Construct the StarLang semantic runtime port backed by public Sento calls.
+The Sento system must be loaded before an operation is invoked, but this final
+ASDF system itself deliberately has no hard dependency on Sento.
+*** runtime-ask
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-ask (PORT ACTOR MESSAGE &KEY TIMEOUT SENDER))
+#+end_src
+Undocumented in source.
+*** runtime-link
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-link (PORT LEFT RIGHT))
+#+end_src
+Undocumented in source.
+*** runtime-mailbox-metrics
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-mailbox-metrics (PORT ACTOR))
+#+end_src
+Undocumented in source.
+*** runtime-port-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-port-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** runtime-resolve
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-resolve (PORT CONTEXT TARGET))
+#+end_src
+Undocumented in source.
+*** runtime-shutdown
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-shutdown (PORT CONTEXT &KEY WAIT))
+#+end_src
+Undocumented in source.
+*** runtime-spawn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-spawn (PORT CONTEXT NAME RECEIVE &REST OPTIONS))
+#+end_src
+Undocumented in source.
+*** runtime-stop
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-stop (PORT CONTEXT ACTOR &KEY WAIT))
+#+end_src
+Undocumented in source.
+*** runtime-tell
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-tell (PORT ACTOR MESSAGE &OPTIONAL SENDER))
+#+end_src
+Undocumented in source.
+*** runtime-unwatch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-unwatch (PORT WATCHER ACTOR))
+#+end_src
+Undocumented in source.
+*** runtime-watch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(runtime-watch (PORT WATCHER ACTOR))
+#+end_src
+Undocumented in source.
+*** sento-actor-live-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-actor-live-p (CONTEXT ACTOR))
+#+end_src
+Undocumented in source.
+*** sento-actor-of
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-actor-of (SYSTEM NAME RECEIVE OPTIONS))
+#+end_src
+Undocumented in source.
+*** sento-all-actors
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-all-actors (CONTEXT))
+#+end_src
+Undocumented in source.
+*** sento-ask
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-ask (ACTOR MESSAGE TIMEOUT SENDER))
+#+end_src
+Return Sento's asynchronous future for MESSAGE.
+
+The concrete backend creates a temporary reply actor.  This operation never
+blocks the caller or the caller's actor mailbox.  Sento does not accept an
+explicit sender for asynchronous ask, so a non-NIL SENDER is rejected rather
+than silently changing correlation semantics.
+*** sento-backend-available-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Return true when the local actor-system backend is loaded.
+Remoting is an optional, separately loaded Sento subsystem.
+*** sento-disable-remoting
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-disable-remoting (SYSTEM))
+#+end_src
+Undocumented in source.
+*** sento-enable-remoting
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-enable-remoting (SYSTEM OPTIONS))
+#+end_src
+Undocumented in source.
+*** sento-find-actors
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-find-actors (CONTEXT TARGET))
+#+end_src
+Undocumented in source.
+*** sento-future-complete-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-future-complete-p (FUTURE))
+#+end_src
+Undocumented in source.
+*** sento-future-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-future-result (FUTURE))
+#+end_src
+Return a completed ask result or map Sento's failure tuple to a condition.
+*** sento-make-actor-system
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-make-actor-system (&OPTIONAL CONFIG))
+#+end_src
+Undocumented in source.
+*** sento-make-remote-ref
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-make-remote-ref (SYSTEM URI OPTIONS))
+#+end_src
+Undocumented in source.
+*** sento-remoting-backend-available-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+Undocumented in source.
+*** sento-remoting-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-remoting-port (SYSTEM))
+#+end_src
+Undocumented in source.
+*** sento-reply
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-reply (MESSAGE &OPTIONAL (SENDER NIL SENDER-SUPPLIED-P)))
+#+end_src
+Undocumented in source.
+*** sento-shutdown
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-shutdown (SYSTEM &KEY WAIT))
+#+end_src
+Undocumented in source.
+*** sento-stop
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-stop (SYSTEM ACTOR &KEY WAIT))
+#+end_src
+Undocumented in source.
+*** sento-tell
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-tell (ACTOR MESSAGE &OPTIONAL SENDER))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** sento-ask-failure-cause
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARSENTOCOMPAT
+:END:
+#+begin_src lisp
+(sento-ask-failure-cause (CONDITION))
+#+end_src
+Undocumented in source.

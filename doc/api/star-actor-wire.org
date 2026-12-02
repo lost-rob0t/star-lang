@@ -1,0 +1,97 @@
+#+TITLE: API Reference — STAR-ACTOR-WIRE
+System: =star-actor-wire=
+#+OPTIONS: toc:2 num:nil
+
+* Conditions
+*** unsupported-peer-protocol
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+Undocumented in source.
+*** wire-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+Undocumented in source.
+
+* Functions
+*** decode-binding-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(decode-binding-message (BINDING PEER-PROFILES MANIFEST BYTES &OPTIONAL HEADERS))
+#+end_src
+Decode canonical body and reject Rabbit header/body ambiguity before dispatch.
+*** decode-command-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(decode-command-message (BINDING PEER-PROFILES MANIFEST BYTES &OPTIONAL HEADERS))
+#+end_src
+Canonical command admission for ALL foreign bindings, before transport effects.
+Reply/event/control envelopes cannot enter a command invocation API.
+*** decode-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(decode-envelope (MANIFEST BYTES))
+#+end_src
+Decode a bounded JSON frame, preserving payload key spelling and no new schema.
+*** decode-json-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(decode-json-value (BYTES))
+#+end_src
+Read bounded exact opaque JSON into protocol-owned portable values.
+This proves JSON fidelity only; callers still perform canonical document validation.
+*** encode-binding-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(encode-binding-message (BINDING PEER-PROFILES MANIFEST ENVELOPE))
+#+end_src
+Return canonical body octets and binding-local headers; never a second envelope.
+ZMQ sends exactly this body as its message payload. ROUTER identity is separate.
+Rabbit uses the same body plus the returned AMQP identity/profile metadata.
+Durability, broker settlement and application success are not implied.
+*** encode-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(encode-envelope (MANIFEST ENVELOPE))
+#+end_src
+Use the canonical serializer and authoritative manifest validation unchanged.
+*** encode-json-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(encode-json-value (VALUE))
+#+end_src
+Encode exact protocol JSON values without SDK dependencies or float coercion.
+*** negotiate-actor2actor-profile
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-ACTOR-WIRE
+:END:
+#+begin_src lisp
+(negotiate-actor2actor-profile (PEER-PROFILES))
+#+end_src
+Require a descriptor-negotiated semantic profile before any effectful send.
+This is capability selection, not authentication or a new wire handshake.

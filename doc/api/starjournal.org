@@ -1,0 +1,74 @@
+#+TITLE: API Reference — STARJOURNAL
+System: =star-journal=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** runtime-journal-port
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARJOURNAL
+:END:
+Undocumented in source.
+- Slots: =append-fn=, =replay-fn=
+
+* Conditions
+*** star-journal-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARJOURNAL
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** make-file-runtime-journal-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+#+begin_src lisp
+(make-file-runtime-journal-port (PATHNAME))
+#+end_src
+Undocumented in source.
+*** make-memory-runtime-journal-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+Undocumented in source.
+*** make-runtime-journal-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+#+begin_src lisp
+(make-runtime-journal-port (&KEY APPEND REPLAY))
+#+end_src
+Undocumented in source.
+*** runtime-journal-append
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+#+begin_src lisp
+(runtime-journal-append (PORT EVENT))
+#+end_src
+Undocumented in source.
+*** runtime-journal-port-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+#+begin_src lisp
+(runtime-journal-port-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** runtime-journal-replay
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARJOURNAL
+:END:
+#+begin_src lisp
+(runtime-journal-replay (PORT))
+#+end_src
+Undocumented in source.

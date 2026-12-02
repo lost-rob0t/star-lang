@@ -1,0 +1,119 @@
+#+TITLE: API Reference — STAR-DOCUMENT-BUS
+System: =star-document-bus=
+#+OPTIONS: toc:2 num:nil
+
+* Conditions
+*** bus-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+Undocumented in source.
+- Slots: =code=
+
+* Functions
+*** acknowledge-change
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(acknowledge-change (OBSERVER SCOPE EVENT-ID))
+#+end_src
+Advance only the contiguous application-processed prefix, never broker ACKs.
+*** close-observer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(close-observer (OBSERVER))
+#+end_src
+Close only this observer. Does not cancel a Target or another subscriber.
+*** delivery-commit-knowledge
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(delivery-commit-knowledge (DELIVERY))
+#+end_src
+Undocumented in source.
+*** delivery-retry-action
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(delivery-retry-action (DELIVERY))
+#+end_src
+Undocumented in source.
+*** delivery-settle-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(delivery-settle-p (DELIVERY))
+#+end_src
+Transport settlement eligibility requires durable acceptance or a known outcome.
+*** make-change-observer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(make-change-observer (&KEY SCOPE CREDIT RETENTION))
+#+end_src
+Bounded local delivery observer; opaque tokens must be issued by the service.
+SCOPE is a trusted authorization visibility identity, not caller-supplied authority.
+*** make-delivery-observation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(make-delivery-observation (COMMAND))
+#+end_src
+Observe trusted evidence; this object is NOT a durable inbox or outcome store.
+*** observe-change
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(observe-change (OBSERVER SCOPE EVENT-ID PARTITION POSITION CHECKPOINT))
+#+end_src
+Validate local delivery order/credit. Positions are adapter-normalized integers,
+not public cursor tokens. Checkpoint is an opaque service-issued partition vector.
+The service must authenticate and authorize EACH call before invoking this helper.
+*** observe-delivery
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(observe-delivery (DELIVERY EVIDENCE &KEY RECEIPT))
+#+end_src
+Evidence comes from the trusted service adapter, never untrusted wire flags.
+NOT-EXECUTED means an authoritative rejection, not a timeout or broker NACK.
+*** observer-checkpoint
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(observer-checkpoint (OBSERVER))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** bus-error-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STAR-DOCUMENT-BUS
+:END:
+#+begin_src lisp
+(bus-error-code (CONDITION))
+#+end_src
+Undocumented in source.
