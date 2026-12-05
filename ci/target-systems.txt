@@ -23,3 +23,4 @@ starlang-compiler
 starlang-runtime
 star-transport-zmq
 starlang-cli
+star-lang
